@@ -2,515 +2,377 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Índice UNO">
 <title>Índice de Páginas — UNO Brokers</title>
 <style>
-:root {
---navy: #0a1f3d; --navy-light: #13315c; --gold: #c9a227; --gold-light: #e0c258;
---cream: #f7f5f0; --gray: #6b7280; --border: #d9d4c7; --green: #2ecc71; --orange: #e67e22;
-}
-* { box-sizing: border-box; }
-body { margin:0; font-family: 'Segoe UI', system-ui, sans-serif; background: var(--cream); color: var(--navy); padding: 24px 16px 60px; }
-header { text-align:center; margin-bottom: 22px; padding-bottom: 16px; border-bottom: 2px solid var(--gold); }
-header h1 { margin: 0 0 4px; color: var(--navy); font-size: 24px; }
-header p { margin:0; color: var(--gray); font-size: 13px; }
-.wrap { max-width: 900px; margin: 0 auto; }
-.searchbar { margin: 18px 0; display:flex; gap:8px; flex-wrap:wrap; }
-.searchbar input {
-flex:1; min-width:200px; padding: 12px 16px; border-radius: 8px; border: 1px solid var(--border);
-font-size: 15px; color: var(--navy);
-}
-.filtro-ubic { padding: 12px 14px; border-radius: 8px; border: 1px solid var(--border); font-size: 13px; color: var(--navy); background:#fff; }
-.count { text-align:center; color: var(--gray); font-size: 13px; margin-bottom: 14px; }
-.leyenda { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:18px; }
-.item {
-background:#fff; border:1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin-bottom: 10px;
-display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;
-}
-.item.compartir { border:3px solid #39ff14 !important; background:#f0fff0; box-shadow:0 0 0 3px rgba(57,255,20,.35), 0 0 18px rgba(57,255,20,.55); }
-.badge-compartir { display:inline-block; background:#39ff14; color:#0a1f3d; font-weight:800; font-size:11px; letter-spacing:.5px; padding:3px 9px; border-radius:20px; margin-right:6px; vertical-align:middle; }
-.seccion-compartir { display:inline-block; background:#0a1f3d; color:#39ff14; font-weight:700; font-size:11px; padding:3px 9px; border-radius:20px; margin-right:6px; vertical-align:middle; }
-#panelCompartir { border:3px solid #39ff14; background:#0a1f3d; border-radius:12px; padding:16px 18px; margin:0 0 22px; box-shadow:0 0 18px rgba(57,255,20,.45); }
-#panelCompartir h2 { color:#39ff14; font-size:17px; margin:0 0 4px; }
-#panelCompartir p.sub { color:#cbd5e1; font-size:12px; margin:0 0 12px; }
-.pc-row { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 0; border-top:1px solid rgba(57,255,20,.25); flex-wrap:wrap; }
-.pc-row .pc-name { color:#fff; font-weight:700; font-size:14px; }
-.pc-row .pc-url { color:#94a3b8; font-size:11px; word-break:break-all; }
-.pc-row .pc-btns a, .pc-row .pc-btns button { background:#39ff14; color:#0a1f3d; border:0; border-radius:6px; padding:6px 11px; font-weight:700; font-size:12px; cursor:pointer; text-decoration:none; margin-left:4px; }
-.item.broken { border-color:#dc2626; background:#fef2f2; }
-.item .fname { font-weight:700; font-size: 13px; color: var(--navy); }
-.item .title { font-size: 13px; color: var(--gray); margin-top:2px; }
-.item.destacado { border-width: 2px; border-color: #dc2626; }
-.item.destacado .fname { color: #dc2626; font-size: 17px; }
-.item.destacado .title { color: #991b1b; font-size: 14px; font-weight:600; }
-.tag { display:inline-block; font-size:10px; font-weight:700; padding:2px 7px; border-radius:4px; margin-left:6px; vertical-align:middle; }
-.tag.blog { background:#e8eef7; color:#2563eb; }
-.tag.indep { background:#fdf3e0; color:#b8860b; }
-.tag.otramarca { background:#f3e8fd; color:#7c3aed; }
-.tag.landing { background:#e8fdf0; color:#15803d; }
-.tag.prueba { background:#fde8e8; color:#c0392b; }
-.tag.nuevo { background:#e0f2fe; color:#0369a1; }
-.tag.roto { background:#dc2626; color:#fff; }
-.status-ok { color: var(--green); font-weight:700; font-size:12px; }
-.status-redirect { color: var(--orange); font-weight:700; font-size:12px; }
-.status-pending { color: var(--gray); font-weight:700; font-size:12px; }
-.status-broken { color: #dc2626; font-weight:700; font-size:12px; }
-.ubic-row { margin-top:6px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-.loc-tag { font-size:11px; font-weight:700; padding:3px 9px; border-radius:12px; white-space:nowrap; }
-.loc-principal { background:#dbeafe; color:#1e40af; }
-.loc-subdominio { background:#e0e7ff; color:#3730a3; }
-.loc-github { background:#1f2937; color:#f3f4f6; }
-.loc-netlify { background:#dcfce7; color:#166534; }
-.loc-firebase { background:#fef3c7; color:#92400e; }
-.loc-dominiopropio { background:#fce7f3; color:#9d174d; }
-.loc-otro { background:#f3f4f6; color:#6b7280; }
-.url-text { font-size:11px; color:#9ca3af; font-family:monospace; word-break:break-all; }
-.buttons { display:flex; gap:6px; flex-shrink:0; }
-.btn-open, .btn-copy, .btn-dl {
-font-size:12px; padding:7px 12px; border-radius:6px; text-decoration:none; font-weight:600; cursor:pointer; border:none;
-}
-.btn-open { background: var(--navy); color: var(--gold-light); }
-.btn-copy { background: var(--cream); color: var(--navy); border:1px solid var(--border); }
-.btn-copy.copied { background: var(--green); color:#fff; border-color: var(--green); }
-.btn-dl { background: var(--gold); color: var(--navy); }
+:root{--navy:#0B1F3A;--gold:#C9A24B;--cream:#F7F3EA;--line:#d9d0bb;--txt:#26364f}
+*{box-sizing:border-box}
+body{margin:0;font:500 16px/1.4 -apple-system,'Segoe UI',system-ui,sans-serif;background:var(--cream);color:var(--navy);padding-bottom:60px}
+header{background:var(--navy);color:#fff;padding:18px 16px 14px;text-align:center}
+h1{margin:0;font-size:22px}header p{margin:4px 0 0;font-size:14px;color:#e9dcb8}
+.bar{position:sticky;top:0;z-index:5;background:var(--cream);border-bottom:2px solid var(--gold);padding:12px 16px 10px}
+.in{max-width:900px;margin:0 auto}
+.s{position:relative}
+#q{width:100%;padding:14px 48px 14px 16px;font-size:18px;font-weight:600;border:2px solid var(--navy);border-radius:12px;background:#fff;color:var(--navy)}
+#x{position:absolute;right:6px;top:6px;width:40px;height:40px;border:0;background:none;font-size:20px;color:var(--navy);cursor:pointer;display:none}
+#chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px}
+.chip{flex:none;border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:20px;padding:8px 13px;font:700 14px/1 inherit;font-family:inherit;cursor:pointer}
+.chip.on{background:var(--navy);color:#fff}
+main{max-width:900px;margin:0 auto;padding:16px}
+h2{font-size:18px;margin:8px 0 10px}
+.favs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-bottom:22px}
+.fav{background:var(--navy);color:#fff;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.fav b{font-size:16px}
+details.cat{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+details.cat>summary{padding:15px 16px;font-size:17px;font-weight:700;cursor:pointer}
+summary i{font-style:normal;color:var(--txt);font-weight:600;font-size:14px}
+h3{margin:0;padding:10px 16px;background:#efe6d0;font-size:15px}
+.row{padding:12px 16px;border-top:1px solid var(--line);background:#fff}
+.flat .row{border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
+.t{font-weight:700;font-size:16px;color:var(--navy);text-decoration:none;overflow-wrap:anywhere}
+.k{font-size:13px;color:var(--txt);margin-top:2px}
+.b{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.b a,.b button{border:0;border-radius:8px;padding:10px 13px;font:700 14px/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer;background:#e7eaf0;color:var(--navy)}
+.b .o{background:var(--gold);color:var(--navy)}
+.b .w{background:#1c7c46;color:#fff}
+.row details{margin-top:8px;font-size:13px;color:var(--txt);overflow-wrap:anywhere}
+.row details summary{cursor:pointer;font-weight:600}
+.row details a{color:#0b4a9e}
+.no{padding:26px;text-align:center}
 </style>
 </head>
 <body>
-<header>
-<h1>Índice de Páginas — UNO Brokers</h1>
-<p>Todas las páginas y herramientas, con su ubicación real (actualizado 10 dic 2026)</p>
-</header>
-<div class="wrap">
-<div id="avisoBox" style="background:#fff3cd;border:1px solid #e6b800;border-radius:8px;margin-bottom:18px;font-size:13px;color:#664d00;overflow:hidden;">
-<div id="avisoToggle" style="padding:10px 18px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-weight:700;" onclick="toggleAviso()">
-<span>⚠️ Aviso importante (8 ago 2026) — clic para ver</span>
-<span id="avisoFlecha">▸</span>
-</div>
-<div id="avisoContenido" style="display:none;padding:0 18px 14px;">
-Casi todo el sitio vive ahora en el repo <strong>rgarcia784-alt/unobrokers-mx</strong>, que sirve <strong>unobrokers.com.mx</strong> (dominio principal).<br>
-El repo <strong>landing-inmobiliaria</strong> (que sirve <strong>propiedades.unobrokers.mx</strong>) quedó prácticamente vacío — solo conserva <code>index.html</code>, <code>cuanto-vale.html</code>, <code>parque-nubax.html</code> e <code>indice-paginas.html</code>.<br>
-<strong>Antes de subir cualquier cambio, verifica en cuál de los dos repos vive realmente el archivo</strong> — no asumas por el nombre.
-</div>
-</div>
+<header><h1>Índice de Páginas</h1><p>UNO Brokers · <span id="tot"></span> páginas · actualizado 28 dic 2026</p></header>
+<div class="bar"><div class="in"><div class="s"><input id="q" type="text" placeholder="Busca: lope, patria, inpc, lote…" aria-label="Buscar página" autocomplete="off" autocorrect="off" spellcheck="false"><button id="x" aria-label="Borrar búsqueda">✕</button></div><div id="chips"></div></div></div>
+<main id="m"></main>
 <script>
-function toggleAviso() {
-const c = document.getElementById('avisoContenido');
-const f = document.getElementById('avisoFlecha');
-const abierto = c.style.display === 'block';
-c.style.display = abierto ? 'none' : 'block';
-f.textContent = abierto ? '▸' : '▾';
-}
-</script>
-<div class="searchbar" style="align-items:center;">
-<input type="text" id="buscador" placeholder="Buscar página..." oninput="filtrar()">
-<select class="filtro-ubic" id="filtroUbic" onchange="filtrar()">
-<option value="">Todas las ubicaciones</option>
-<option value="loc-principal">Dominio principal (unobrokers-mx)</option>
-<option value="loc-subdominio">Subdominio (landing-inmobiliaria)</option>
-<option value="loc-github">GitHub Pages</option>
-<option value="loc-netlify">Netlify</option>
-<option value="loc-firebase">Firebase (CRM)</option>
-<option value="loc-dominiopropio">Dominio propio</option>
-</select>
-<label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--gray);white-space:nowrap;padding:0 4px;">
-<input type="checkbox" id="ocultarNoJalan" checked onchange="filtrar()">
-Ocultar pruebas / rotas / duplicadas
-</label>
-</div>
-<div class="count" id="contador">páginas · actualizado 10 dic 2026</div>
-<div class="leyenda">
-<span class="loc-tag loc-principal">📍 unobrokers-mx</span>
-<span class="loc-tag loc-subdominio">📍 landing-inmobiliaria</span>
-<span class="loc-tag loc-github">📍 GitHub Pages</span>
-<span class="loc-tag loc-netlify">📍 Netlify</span>
-<span class="loc-tag loc-firebase">📍 Firebase</span>
-<span class="loc-tag loc-dominiopropio">📍 Dominio propio</span>
-<span class="tag roto">ROTO</span>
-</div>
-<div id="panelCompartir"></div>
-<div id="lista"></div>
-</div>
-<script>
-// Todas las URLs re-verificadas contra GitHub raw el 13 sep 2026 (las 95 previas dan 200; se detectó 1 nueva rota). broken:true = no existe en ningún repo conocido.
-const items = [
-{f:"renta/local-comercial-renta-av-patria-zapopan.html", t:"Local comercial en renta en Av. Patria, Zapopan | 641 m²", u:"https://unobrokers.com.mx/renta/local-comercial-renta-av-patria-zapopan.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/renta/local-comercial-renta-av-patria-zapopan.html", tag:"nuevo", tagLabel:"RENTA"},
-{f:"renta/lofts-en-renta-the-lighthouse-zapopan.html", t:"Lofts en renta en The Lighthouse, Zapopan desde $13,500 | Piso 19", u:"https://unobrokers.com.mx/renta/lofts-en-renta-the-lighthouse-zapopan.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/renta/lofts-en-renta-the-lighthouse-zapopan.html", tag:"nuevo", tagLabel:"RENTA"},
-{f:"renta/departamentos-renta-cerca-cucea-zapopan.html", t:"Departamentos en renta cerca de CUCEA, Zapopan | Precios 2026", u:"https://unobrokers.com.mx/renta/departamentos-renta-cerca-cucea-zapopan.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/renta/departamentos-renta-cerca-cucea-zapopan.html", tag:"nuevo", tagLabel:"RENTA"},
-{f:"renta/casas-renta-zapopan-familia-oficina.html", t:"Casas en renta en Zapopan para familia u oficina | Precios 2026", u:"https://unobrokers.com.mx/renta/casas-renta-zapopan-familia-oficina.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/renta/casas-renta-zapopan-familia-oficina.html", tag:"nuevo", tagLabel:"RENTA"},
-{f:"inmobiliaria-para-rentar-mi-departamento-zapopan.html", t:"Inmobiliaria para rentar mi departamento en Zapopan", u:"https://unobrokers.com.mx/inmobiliaria-para-rentar-mi-departamento-zapopan.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/inmobiliaria-para-rentar-mi-departamento-zapopan.html", tag:"nuevo", tagLabel:"PROPIETARIOS"},
-{f:"blog/index.html", t:"Blog UNO Brokers: guías, contratos y fiscal para propietarios", u:"https://unobrokers.com.mx/blog/", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/blog/index.html", tag:"blog", tagLabel:"BLOG"},
-{f:"blog/ley-antilavado-asesores-inmobiliarios-2026.html", t:"Noticias del mercado: Ley Antilavado inmobiliaria 2026 — qué deben hacer los asesores (con formatos)", u:"https://unobrokers.com.mx/blog/ley-antilavado-asesores-inmobiliarios-2026.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/blog/ley-antilavado-asesores-inmobiliarios-2026.html", tag:"nuevo", tagLabel:"BLOG"},
-{f:"blog/plusvalia-guadalajara-zapopan-tlajomulco-2026.html", t:"Noticias del mercado: ¿Dónde suben más las casas en Guadalajara? Plusvalía por municipio 2026", u:"https://unobrokers.com.mx/blog/plusvalia-guadalajara-zapopan-tlajomulco-2026.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/blog/plusvalia-guadalajara-zapopan-tlajomulco-2026.html", tag:"nuevo", tagLabel:"BLOG"},
-{f:"blog/limite-efectivo-compra-casa-2026.html", t:"¿Cuánto efectivo puedo usar para comprar una casa en 2026?", u:"https://unobrokers.com.mx/blog/limite-efectivo-compra-casa-2026.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/blog/limite-efectivo-compra-casa-2026.html", tag:"nuevo", tagLabel:"BLOG"},
-{f:"recibo-de-renta-calculadora-iva-isr.html", t:"Recibo de renta 2026: calculadora de IVA, ISR y retenciones", u:"https://unobrokers.com.mx/recibo-de-renta-calculadora-iva-isr.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/recibo-de-renta-calculadora-iva-isr.html", tag:"nuevo", tagLabel:"CALCULADORA"},
-{f:"capacitacion-asesores-inmobiliarios-guadalajara-zapopan.html", t:"Capacitación para asesores inmobiliarios en Guadalajara y Zapopan", u:"https://unobrokers.com.mx/capacitacion-asesores-inmobiliarios-guadalajara-zapopan.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/capacitacion-asesores-inmobiliarios-guadalajara-zapopan.html", tag:"nuevo", tagLabel:"GUÍA"},
-{f:"casas-renta-venta-vallarta-universidad-zapopan.html", t:"Casas en renta y venta en Vallarta Universidad, Zapopan", u:"https://unobrokers.com.mx/casas-renta-venta-vallarta-universidad-zapopan.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/casas-renta-venta-vallarta-universidad-zapopan.html", tag:"nuevo", tagLabel:"GUÍA"},
-{f:"terrenos-venta-el-bajio-zapopan.html", t:"Terrenos en venta en El Bajío, Zapopan | Precios 2026", u:"https://unobrokers.com.mx/terrenos-venta-el-bajio-zapopan.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/terrenos-venta-el-bajio-zapopan.html", tag:"nuevo", tagLabel:"GUÍA"},
-{f:"terrenos-venta-san-juan-de-ocotan-zapopan.html", t:"Terrenos en venta en San Juan de Ocotán, Zapopan", u:"https://unobrokers.com.mx/terrenos-venta-san-juan-de-ocotan-zapopan.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/terrenos-venta-san-juan-de-ocotan-zapopan.html", tag:"nuevo", tagLabel:"GUÍA"},
-{f:"terrenos-coto-privado-zapopan.html", t:"Terrenos en coto privado en Zapopan | Desde $8 MDP", u:"https://unobrokers.com.mx/terrenos-coto-privado-zapopan.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/terrenos-coto-privado-zapopan.html", tag:"nuevo", tagLabel:"GUÍA"},
-{f:"calculadora-valor-residual-terreno.html", t:"Calculadora de valor residual: cuánto vale un terreno para desarrollar (casas, deptos, oficinas, locales, bodegas, hotel)", u:"https://unobrokers.com.mx/calculadora-valor-residual-terreno.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/calculadora-valor-residual-terreno.html", tag:"nuevo", tagLabel:"CALCULADORA"},
-{f:"calculadora-roi-inmobiliario.html", t:"Calculadora de ROI inmobiliario: cuánto ganas al comprar un departamento para rentar", u:"https://unobrokers.com.mx/calculadora-roi-inmobiliario.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/calculadora-roi-inmobiliario.html", tag:"nuevo", tagLabel:"CALCULADORA"},
-{f:"calculadora-rentabilidad-departamento-cap-rate.html", t:"Calculadora de rentabilidad de un departamento en renta (cap rate)", u:"https://unobrokers.com.mx/calculadora-rentabilidad-departamento-cap-rate.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/calculadora-rentabilidad-departamento-cap-rate.html", tag:"nuevo", tagLabel:"CALCULADORA"},
-{f:"opinion-de-valor-en-linea-mexico.html", t:"Opinión de valor en línea para todo México — $500 en 24 h (pago con Stripe)", u:"https://unobrokers.com.mx/opinion-de-valor-en-linea-mexico.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/opinion-de-valor-en-linea-mexico.html", tag:"nuevo", tagLabel:"PRODUCTO · STRIPE"},
-{f:"efectivo-venta-casa-limite-ley.html", t:"¿Cuánto efectivo puedo recibir al vender mi casa? Límite 2026 (vendedor)", u:"https://unobrokers.com.mx/efectivo-venta-casa-limite-ley.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/efectivo-venta-casa-limite-ley.html", tag:"nuevo", tagLabel:"GUÍA"},
-{f:"blog/banxico-baja-tasa-cetes-o-bienes-raices-noviembre-2026.html", t:"Noticias del mercado: Banxico baja la tasa a 6.25% — ¿CETES o bienes raíces?", u:"https://unobrokers.com.mx/blog/banxico-baja-tasa-cetes-o-bienes-raices-noviembre-2026.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/blog/banxico-baja-tasa-cetes-o-bienes-raices-noviembre-2026.html", tag:"blog", tagLabel:"BLOG"},
-{f:"blog/ley-catastral-clave-unica-catastral-2027-mitos-y-verdades.html", t:"Noticias del mercado: nueva Ley Catastral y Clave Única Catastral 2027 — mitos y verdades", u:"https://unobrokers.com.mx/blog/ley-catastral-clave-unica-catastral-2027-mitos-y-verdades.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/blog/ley-catastral-clave-unica-catastral-2027-mitos-y-verdades.html", tag:"blog", tagLabel:"BLOG"},
-{f:"administracion-de-rentas.html", t:"Administración de Rentas en Guadalajara y Zapopan", u:"https://unobrokers.com.mx/administracion-de-rentas.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/administracion-de-rentas.html", tag:"nuevo", tagLabel:"REDIRECCIÓN", status:"redirect", statusText:"↪ Redirige a rentar-propiedad-guadalajara.html (consolidada 17 sep 2026, evitar canibalización)"},
-{f:"altare.html", t:"ALTARE Suites — Av. México 2849, Guadalajara", u:"https://unobrokers.com.mx/altare.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/altare.html"},
-{f:"blog-errores-renta-zapopan.html", t:"¿Por qué tu casa lleva meses vacía? 5 errores comunes al rentar", u:"https://unobrokers.com.mx/blog-errores-renta-zapopan.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/blog-errores-renta-zapopan.html", tag:"blog", tagLabel:"BLOG"},
-{f:"blog-fraudes-compraventa.html", t:"Cómo comprar o vender tu propiedad sin caer en un fraude", u:"https://unobrokers.com.mx/blog-fraudes-compraventa.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/blog-fraudes-compraventa.html", tag:"blog", tagLabel:"BLOG"},
-{f:"precio-metro-cuadrado-zapopan-2026.html", t:"[REDIRIGE A LA NUEVA] ¿Cuánto Cuesta el Metro Cuadrado en Zapopan en 2026?", u:"http://blog.propiedades.unobrokers.mx/precio-metro-cuadrado-zapopan-2026.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/blog-inmobiliario-gdl/main/precio-metro-cuadrado-zapopan-2026.html", tag:"blog", tagLabel:"BLOG", status:"ok", statusText:"✓ En línea (HTTPS pendiente, usar http:// por ahora)"},
-{f:"busco-departamento-santa-fe-cdmx.html", t:"Comprar Departamento en Santa Fe CDMX", u:"https://unobrokers.com.mx/busco-departamento-santa-fe-cdmx.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/busco-departamento-santa-fe-cdmx.html"},
-{f:"calculadora-isr-venta-propiedad.html", t:"Calculadora de ISR por Venta de Propiedad en Guadalajara y Zapopan 2026", u:"https://unobrokers.com.mx/calculadora-isr-venta-propiedad.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/calculadora-isr-venta-propiedad.html"},
-{f:"calculadora-opinion-valor.html", t:"Calculadora de Opinión de Valor Inmobiliario en Guadalajara y Zapopan", u:"https://unobrokers.com.mx/calculadora-opinion-valor.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/calculadora-opinion-valor.html"},
-{f:"captacion-departamentos-venta-zapopan-guadalajara.html", t:"¿Quieres Vender tu Departamento? Opinión de Valor Gratis en Zapopan y Guadalajara | Uno Brokers", u:"https://unobrokers.com.mx/captacion-departamentos-venta-zapopan-guadalajara.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/captacion-departamentos-venta-zapopan-guadalajara.html"},
-{f:"captacion-rentas-zapopan-guadalajara.html", t:"Rentar mi Propiedad en Zapopan y Guadalajara", u:"https://unobrokers.com.mx/rentar-propiedad-guadalajara.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/captacion-rentas-zapopan-guadalajara.html", status:"redirect", statusText:"↪ Redirige a rentar-propiedad-guadalajara.html"},
-{f:"credito-puente-desarrolladores.html", t:"Crédito Puente para Desarrolladores Inmobiliarios | UNO Capital", u:"https://unobrokers.com.mx/credito-puente-desarrolladores.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/credito-puente-desarrolladores.html", tag:"nuevo", tagLabel:"UNO CAPITAL", status:"pending", statusText:"○ Indexación solicitada 26 ago 2026"},
-{f:"cuanto-vale.html", t:"¿Cuánto Vale mi Casa? Calculadora y Opinión de Valor Gratis en Guadalajara y Zapopan", u:"https://unobrokers.com.mx/calculadora-opinion-valor.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/cuanto-vale.html", status:"redirect", statusText:"↪ Redirige a calculadora-opinion-valor.html"},
-{f:"departamentos-bosque-real-cdmx.html", t:"Departamentos en Bosque Real CDMX – Venta y Renta", u:"https://unobrokers.com.mx/departamentos-bosque-real-cdmx.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/departamentos-bosque-real-cdmx.html"},
-{f:"departamentos-renta-santa-fe-cdmx.html", t:"Renta tu Departamento en Santa Fe CDMX", u:"https://unobrokers.com.mx/departamentos-renta-santa-fe-cdmx.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/departamentos-renta-santa-fe-cdmx.html"},
-{f:"departamentos-venta-santa-fe-cdmx.html", t:"Vende tu Departamento en Santa Fe CDMX", u:"https://unobrokers.com.mx/departamentos-venta-santa-fe-cdmx.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/departamentos-venta-santa-fe-cdmx.html", status:"pending", statusText:"○ Indexación solicitada 25 oct 2026 (Google y Bing)"},
-{f:"departamentos-venta-zapopan.html", t:"Departamentos en Venta en Guadalajara y Zapopan", u:"https://unobrokers.com.mx/departamentos-venta-zapopan.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/departamentos-venta-zapopan.html"},
-{f:"desarrollos.html", t:"Comercialización de Desarrollos Inmobiliarios en Guadalajara y Zapopan", u:"https://unobrokers.com.mx/desarrollos.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/desarrollos.html"},
-{f:"encuentra-tu-propiedad.html", t:"¿Qué Propiedad Buscas? Formulario de Calificación para Comprar o Rentar", u:"https://unobrokers.com.mx/encuentra-tu-propiedad.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/encuentra-tu-propiedad.html"},
-{f:"generador-contrato-compraventa.html", t:"Generador de Contrato de Compraventa", u:"https://unobrokers.com.mx/generador-contrato-compraventa.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/generador-contrato-compraventa.html"},
-{f:"generador-contrato-renta.html", t:"Generador de Contrato de Arrendamiento", u:"https://unobrokers.com.mx/generador-contrato-renta.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/generador-contrato-renta.html"},
-{f:"index.html", t:"Vende o Renta tu Propiedad en Guadalajara y Zapopan", u:"https://unobrokers.com.mx/index.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/index.html"},
-{f:"inmobiliaria-guadalajara-zapopan.html", t:"Inmobiliaria en Guadalajara y Zapopan — Vende, Renta o Compra", u:"https://unobrokers.com.mx/inmobiliaria-guadalajara-zapopan.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/inmobiliaria-guadalajara-zapopan.html"},
-{f:"investigacion-inquilinos.html", t:"Investigación de Inquilinos Todo México | $999 persona física · $2,200 persona moral", u:"https://unobrokers.com.mx/investigacion-inquilinos.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/investigacion-inquilinos.html", status:"pending", statusText:"○ Precio a $999 (sin plan básico) · indexación solicitada 25 oct 2026"},
-{f:"landmark-reserve-andares-piso25.html", t:"Departamento de Lujo en Venta en Landmark Reserve, Andares Zapopan – Piso 25", u:"https://rgarcia784-alt.github.io/landmark-reserve-andares/", dl:"https://raw.githubusercontent.com/rgarcia784-alt/landmark-reserve-andares/main/index.html", tag:"indep", tagLabel:"DOMINIO INDEPENDIENTE"},
-{f:"landmark-reserve-ph2-rent.html", t:"Penthouse de Lujo en Renta en Landmark Reserve, Puerta de Hierro – Piso 35", u:"https://rgarcia784-alt.github.io/landmark-reserve-ph2-rent/", dl:"https://raw.githubusercontent.com/rgarcia784-alt/landmark-reserve-ph2-rent/main/index.html", tag:"indep", tagLabel:"DOMINIO INDEPENDIENTE"},
-{f:"penthouse-landmark-puerta-de-hierro.html", t:"Penthouse en Venta en Landmark, Puerta de Hierro Zapopan – Piso 33", u:"https://rgarcia784-alt.github.io/landmark-reserve-andares/penthouse-landmark-puerta-de-hierro.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/landmark-reserve-andares/main/penthouse-landmark-puerta-de-hierro.html", tag:"indep", tagLabel:"DOMINIO INDEPENDIENTE"},
-{f:"links.html", t:"UNO Brokers – Enlaces", u:"https://unobrokers.com.mx/links.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/links.html"},
-{f:"los-suenos-residencial.html", t:"Los Sueños Residencial — Terrenos en Venta en Zapopan", u:"https://unobrokers.com.mx/los-suenos-residencial.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/los-suenos-residencial.html"},
-{f:"los-suenos-terrenos.html", t:"Terrenos en Venta Los Sueños Residencial – Zapopan | Desde $8M MXN", u:"https://unobrokers.com.mx/los-suenos-residencial.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/los-suenos-terrenos.html", status:"redirect", statusText:"↪ Redirige a los-suenos-residencial.html — ESA es la buena"},
-{f:"origina-santa-fe-cdmx.html", t:"Origina Santa Fe CDMX – Departamentos en Venta", u:"https://unobrokers.com.mx/origina-santa-fe-cdmx.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/origina-santa-fe-cdmx.html"},
-{f:"parque-nubax.html", t:"Parque Nubax — Venta y Pre-renta BTS · Corredor Industrial El Salto, Jalisco", u:"https://unobrokers.com.mx/parque-nubax.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/parque-nubax.html", status:"ok", statusText:"✓ La más completa (precios, PDF por lote y plano) — COMPARTIR ESTA"},
-{f:"parquenubax.com.mx", t:"Parque Nubax — Venta y Pre-renta BTS · Corredor Industrial El Salto, Jalisco", u:"https://parquenubax.com.mx/", dl:"", tag:"indep", tagLabel:"DOMINIO INDEPENDIENTE", status:"ok", statusText:"✓ DNS verificado, verificado en Search Console"},
-{f:"portafolio-brokers.html", t:"Portafolio de Propiedades", u:"https://unobrokers.com.mx/portafolio-brokers.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/portafolio-brokers.html"},
-{f:"propiedades.html", t:"Inmobiliaria en Guadalajara y Zapopan", u:"https://unobrokers.com.mx/propiedades.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/propiedades.html"},
-{f:"puerta-de-hierro.html", t:"Vender o Rentar en Puerta de Hierro, Zapopan", u:"https://unobrokers.com.mx/puerta-de-hierro.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/puerta-de-hierro.html", status:"pending", statusText:"○ Indexación solicitada 25 oct 2026 (Google y Bing)"},
-{f:"renta-departamento-santa-fe-cdmx.html", t:"Departamentos en Renta Santa Fe CDMX", u:"https://unobrokers.com.mx/renta-departamento-santa-fe-cdmx.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/renta-departamento-santa-fe-cdmx.html"},
-{f:"rentar-propiedad-guadalajara.html", t:"Rentar mi Propiedad en Guadalajara y Zapopan", u:"https://unobrokers.com.mx/rentar-propiedad-guadalajara.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/rentar-propiedad-guadalajara.html", status:"ok", statusText:"✓ Indexada en Google"},
-{f:"rentas.html", t:"Renta tu Propiedad en Guadalajara y Zapopan", u:"https://unobrokers.com.mx/rentas.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/rentas.html"},
-{f:"renta-tu-propiedad.html", t:"Renta tu Propiedad sin Riesgos — Captación de propietarios", u:"https://unobrokers.com.mx/renta-tu-propiedad.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/renta-tu-propiedad.html", tag:"nuevo", tagLabel:"REDIRECCIÓN", status:"redirect", statusText:"↪ Redirige a rentar-propiedad-guadalajara.html (reparada 8 ago 2026)"},
-{f:"solicitud-arrendamiento.html", t:"Solicitud de Arrendamiento Gratis", u:"https://unobrokers.com.mx/solicitud-arrendamiento.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/solicitud-arrendamiento.html", tag:"prueba", tagLabel:"PENDIENTE INDEXAR"},
-{f:"terrenos-venta-guadalajara.html", t:"Terrenos en Venta en Guadalajara y Zapopan", u:"https://unobrokers.com.mx/terrenos-venta-guadalajara.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/terrenos-venta-guadalajara.html"},
-{f:"the-lighthouse-zapopan.html", t:"The Lighthouse Zapopan | Departamentos en Venta y Renta", u:"https://unobrokers.com.mx/the-lighthouse-zapopan.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/the-lighthouse-zapopan.html", tag:"prueba", tagLabel:"DUPLICADA (canónica pendiente)", status:"pending", statusText:"◐ Compite con versión de GitHub Pages"},
-{f:"valle-real-zapopan.html", t:"Vende o Renta tu Casa en Valle Real, Zapopan", u:"https://unobrokers.com.mx/valle-real-zapopan.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/valle-real-zapopan.html"},
-{f:"vender-casa-guadalajara.html", t:"Vender Casa en Guadalajara y Zapopan", u:"https://unobrokers.com.mx/vender-casa-guadalajara.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/vender-casa-guadalajara.html"},
-{f:"vender-terreno-guadalajara.html", t:"Vender Terreno en Guadalajara y Zapopan — Avalúo Gratuito", u:"https://unobrokers.com.mx/vender-terreno-guadalajara.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/vender-terreno-guadalajara.html", tag:"nuevo", tagLabel:"RECONSTRUIDA", status:"ok", statusText:"✓ Reparada 8 ago 2026 — revisar copy vs. original"},
-{f:"vivaria-2360.html", t:"Vivaria 2360 Guadalajara | Departamentos en Preventa — Asesoría UNO Brokers", u:"https://unobrokers.com.mx/vivaria-2360.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/vivaria-2360.html", tag:"nuevo", tagLabel:"CADU · MASTER BROKER"},
-{f:"vivaria-mi-link.html", t:"Genera tu Link Personalizado — Herramienta para Asesores de Vivaria 2360", u:"https://unobrokers.com.mx/vivaria-mi-link.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/vivaria-mi-link.html", tag:"nuevo", tagLabel:"HERRAMIENTA · MASTER BROKER"},
-{f:"vivaria-asesor.html", t:"Vivaria 2360 — Landing Personalizada por Asesor (recibe ?nombre= y ?tel=)", u:"https://unobrokers.com.mx/vivaria-asesor.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/vivaria-asesor.html", tag:"nuevo", tagLabel:"HERRAMIENTA · MASTER BROKER"},
-{f:"cotizador-vivaria.html", t:"Cotizador Vivaria 2360 — 150 unidades, 4 planes de pago, protegido con clave", u:"https://unobrokers.com.mx/cotizador-vivaria.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/cotizador-vivaria.html", tag:"nuevo", tagLabel:"HERRAMIENTA · MASTER BROKER", status:"ok", statusText:"✓ Autorizado por CADU · protegido con clave"},
-{f:"solicitud-arrendamiento.html (independiente)", t:"Solicitud de Arrendamiento — repo aparte, con FAQ y captación", u:"https://rgarcia784-alt.github.io/rentaguadalajara/solicitud-arrendamiento.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/rentaguadalajara/main/solicitud-arrendamiento.html", tag:"indep", tagLabel:"INDEPENDIENTE", status:"ok", statusText:"✓ INDEXADA"},
-{f:"the-lighthouse-zapopan (independiente)", t:"The Lighthouse Zapopan — repo aparte, con fotos, FAQ y captación", u:"https://rgarcia784-alt.github.io/lighthouse-zapopan/", dl:"https://raw.githubusercontent.com/rgarcia784-alt/lighthouse-zapopan/main/index.html", tag:"indep", tagLabel:"INDEPENDIENTE", status:"ok", statusText:"✓ INDEXADA — esta es la versión canónica de facto"},
-{f:"blog-errores-renta-zapopan (Netlify)", t:"5 errores comunes al rentar — blog migrado a Netlify, con captación", u:"https://blog-errores-renta-zapopan.netlify.app/", dl:"", tag:"prueba", tagLabel:"PRUEBA INDEXACIÓN"},
-{f:"index.html", t:"Cómo comprar o vender sin caer en fraude — repo independiente, con captación", u:"https://rgarcia784-alt.github.io/blog-fraudes-compraventa/", dl:"https://raw.githubusercontent.com/rgarcia784-alt/blog-fraudes-compraventa/main/index.html", tag:"indep", tagLabel:"DOMINIO INDEPENDIENTE"},
-{f:"proceso-desarrollo-inmobiliario-jalisco (Netlify)", t:"Proceso de Desarrollo Inmobiliario en Jalisco — Vertical, Fraccionamiento y Lotificación", u:"https://proceso-desarrollo-jalisco.netlify.app/", dl:"", tag:"prueba", tagLabel:"PRUEBA INDEXACIÓN"},
-{f:"index.html", t:"Renta o Vende tu Local Comercial (Locales Comerciales GDL)", u:"https://rgarcia784-alt.github.io/locales-comerciales-gdl/", dl:"https://raw.githubusercontent.com/rgarcia784-alt/locales-comerciales-gdl/main/index.html", tag:"indep", tagLabel:"DOMINIO INDEPENDIENTE"},
-{f:"plaza-norte-locales-en-renta-capital-norte-zapopan.html", t:"Plaza Norte — Locales Comerciales en Renta, Zapopan", u:"https://unobrokers.com.mx/plaza-norte-locales-en-renta-capital-norte-zapopan.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/plaza-norte-locales-en-renta-capital-norte-zapopan.html", tag:"landing", tagLabel:"LANDING DE VENTAS"},
-{f:"propiedades-en-venta-renta-guadalajara-zapopan.html", t:"Bolsa Inmobiliaria — Buscador de Propiedades entre Asesores", u:"https://rgarcia784-alt.github.io/bolsa-inmobiliaria-gdl/propiedades-en-venta-renta-guadalajara-zapopan.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/bolsa-inmobiliaria-gdl/main/propiedades-en-venta-renta-guadalajara-zapopan.html", tag:"indep", tagLabel:"DOMINIO INDEPENDIENTE"},
-{f:"bolsainmobiliaria-publica.html", t:"Bolsa Inmobiliaria — Publica tu Propiedad (Brokers)", u:"https://rgarcia784-alt.github.io/bolsa-inmobiliaria-gdl/bolsainmobiliaria-publica.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/bolsa-inmobiliaria-gdl/main/bolsainmobiliaria-publica.html", tag:"indep", tagLabel:"DOMINIO INDEPENDIENTE"},
-{f:"index.html", t:"Liz Cárdenas — Century 21 Continental, Guadalajara", u:"https://rgarcia784-alt.github.io/century21-liz-cardenas/", dl:"https://raw.githubusercontent.com/rgarcia784-alt/century21-liz-cardenas/main/index.html", tag:"otramarca", tagLabel:"OTRA MARCA / AGENTE"},
-{f:"index.html", t:"Sheló NABEL Guadalajara — Distribuidor / Empresario", u:"https://rgarcia784-alt.github.io/shelo-nabel-gdl/", dl:"https://raw.githubusercontent.com/rgarcia784-alt/shelo-nabel-gdl/main/index.html", tag:"otramarca", tagLabel:"OTRO NEGOCIO"},
-{f:"investigacion-inquilinos-zapopan.html", t:"Investigación de Inquilinos Zapopan — Buró de Crédito y antecedentes", u:"https://rgarcia784-alt.github.io/investigacion-inquilinos-zapopan/", dl:"https://raw.githubusercontent.com/rgarcia784-alt/investigacion-inquilinos-zapopan/main/index.html", tag:"indep", tagLabel:"INDEPENDIENTE", status:"ok", statusText:"✓ INDEXADA"},
-{f:"renta-propiedades-zapopan.html", t:"Renta tu Casa o Departamento en Zapopan sin Complicaciones", u:"https://rgarcia784-alt.github.io/renta-propiedades-zapopan/", dl:"https://raw.githubusercontent.com/rgarcia784-alt/renta-propiedades-zapopan/main/index.html", tag:"indep", tagLabel:"INDEPENDIENTE", status:"ok", statusText:"✓ INDEXADA"},
-{f:"index.html", t:"NARA Américas — Espacio de Herramientas (Cotizador, Portal, Tarjeta)", u:"https://rgarcia784-alt.github.io/nara-americas-tools/", dl:"https://raw.githubusercontent.com/rgarcia784-alt/nara-americas-tools/main/index.html", tag:"indep", tagLabel:"DOMINIO INDEPENDIENTE"},
-{f:"cotizador-nara-americas.html", t:"NARA Américas — Cotizador de Unidades", u:"https://rgarcia784-alt.github.io/nara-americas-tools/cotizador-nara-americas.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/nara-americas-tools/main/cotizador-nara-americas.html", tag:"indep", tagLabel:"DOMINIO INDEPENDIENTE"},
-{f:"portal-nara-americas.html", t:"NARA Américas — Portal de Asesores", u:"https://rgarcia784-alt.github.io/nara-americas-tools/portal-nara-americas.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/nara-americas-tools/main/portal-nara-americas.html", tag:"indep", tagLabel:"DOMINIO INDEPENDIENTE"},
-{f:"nara-americas.html", t:"NARA Américas — Departamentos en Preventa, Zapopan", u:"https://unobrokers.com.mx/nara-americas.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/nara-americas.html", tag:"landing", tagLabel:"LANDING DE VENTAS"},
-{f:"tarjeta-nara-americas.html", t:"NARA Américas — Tarjeta Digital de Asesor", u:"https://rgarcia784-alt.github.io/nara-americas-tools/tarjeta-nara-americas.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/nara-americas-tools/main/tarjeta-nara-americas.html", tag:"indep", tagLabel:"DOMINIO INDEPENDIENTE"},
-{f:"tarjeta-uno-brokers.html", t:"Rafa García — Tarjeta de Presentación Digital", u:"https://unobrokers.com.mx/tarjeta-uno-brokers.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/tarjeta-uno-brokers.html", broken:true, status:"broken", statusText:"✗ Ya no existe en el repo unobrokers-mx (15 oct 2026)"},
-{f:"NARA_Americas_Lista_de_Precios.pdf", t:"NARA Américas — Lista de Precios (34 unidades, recámaras, baños y plan de pagos)", u:"https://rgarcia784-alt.github.io/nara-americas-tools/NARA_Americas_Lista_de_Precios.pdf", dl:"https://raw.githubusercontent.com/rgarcia784-alt/nara-americas-tools/main/NARA_Americas_Lista_de_Precios.pdf", tag:"indep", tagLabel:"DOMINIO INDEPENDIENTE", status:"ok", statusText:"✓ Publicado y enlazado desde landing y cotizador"},
-{f:"NARA_Americas_Brochure.pdf", t:"NARA Américas — Brochure comercial", u:"https://rgarcia784-alt.github.io/nara-americas-tools/NARA_Americas_Brochure.pdf", dl:"https://raw.githubusercontent.com/rgarcia784-alt/nara-americas-tools/main/NARA_Americas_Brochure.pdf", tag:"indep", tagLabel:"DOMINIO INDEPENDIENTE", status:"ok", statusText:"✓ Publicado y enlazado desde landing y cotizador"},
-{f:"index.html", t:"Arq. Eduardo Espinosa Heredia — Dirección de Obra y Diseño Arquitectónico", u:"https://arq-eduardo-espinosa.netlify.app/", dl:"", tag:"otramarca", tagLabel:"OTRA MARCA / AGENTE"},
-{f:"CRM interno", t:"CRM UNO Brokers — Requerimientos, Arrendatarios, Prospectos, Compradores y Calendario", u:"https://rafa-crm-unobrokers.web.app/", dl:"", status:"pending", statusText:"◐ Uso interno — no indexar"},
-// ── Agregadas 6 sep 2026: páginas creadas en agosto-septiembre que no estaban en el índice ──
-{f:"asesor-virtual.html", t:"Asesor Virtual con IA — responde preguntas de clientes sobre servicios y desarrollos, y los pasa a WhatsApp", u:"https://unobrokers.com.mx/asesor-virtual.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/asesor-virtual.html", tag:"nuevo", tagLabel:"HERRAMIENTA · IA", status:"ok", statusText:"✓ Funcionando · Claude Haiku 4.5 vía Cloudflare"},
-{f:"calculadora-ajuste-renta-inpc.html", t:"Calculadora de Ajuste de Renta por INPC 2026", u:"https://unobrokers.com.mx/calculadora-ajuste-renta-inpc.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/calculadora-ajuste-renta-inpc.html", tag:"nuevo", tagLabel:"HERRAMIENTA · CAPTACIÓN"},
-{f:"bienes-raices-belenes-zapopan.html", t:"Inmobiliaria en Belenes, Zapopan", u:"https://unobrokers.com.mx/bienes-raices-belenes-zapopan.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/bienes-raices-belenes-zapopan.html", tag:"nuevo", tagLabel:"ZONA"},
-{f:"santa-margarita-zapopan.html", t:"Vende o Renta tu Casa en Santa Margarita, Zapopan", u:"https://unobrokers.com.mx/santa-margarita-zapopan.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/santa-margarita-zapopan.html", tag:"nuevo", tagLabel:"COLONIA"},
-{f:"ladron-de-guevara-guadalajara.html", t:"Vende o Renta tu Casa en Ladrón de Guevara, Guadalajara", u:"https://unobrokers.com.mx/ladron-de-guevara-guadalajara.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/ladron-de-guevara-guadalajara.html", tag:"nuevo", tagLabel:"COLONIA"},
-{f:"jardines-del-valle-zapopan.html", t:"Vende o Renta tu Casa en Jardines del Valle, Zapopan", u:"https://unobrokers.com.mx/jardines-del-valle-zapopan.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/jardines-del-valle-zapopan.html", tag:"nuevo", tagLabel:"COLONIA"},
-{f:"lomas-de-zapopan.html", t:"Vende o Renta tu Casa en Lomas de Zapopan", u:"https://unobrokers.com.mx/lomas-de-zapopan.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/lomas-de-zapopan.html", tag:"nuevo", tagLabel:"COLONIA"},
-{f:"ciudad-granja-zapopan.html", t:"Vende o Renta tu Casa en Ciudad Granja, Zapopan", u:"https://unobrokers.com.mx/ciudad-granja-zapopan.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/ciudad-granja-zapopan.html", tag:"nuevo", tagLabel:"COLONIA"},
-{f:"colonia-americana-guadalajara.html", t:"Vende o Renta tu Casa en Colonia Americana, Guadalajara", u:"https://unobrokers.com.mx/colonia-americana-guadalajara.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/colonia-americana-guadalajara.html", tag:"nuevo", tagLabel:"COLONIA"},
-{f:"solares-residencial-zapopan.html", t:"Vende o Renta tu Casa en Solares Residencial, Zapopan", u:"https://unobrokers.com.mx/solares-residencial-zapopan.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/solares-residencial-zapopan.html", tag:"nuevo", tagLabel:"COLONIA", status:"pending", statusText:"○ Recién creada, pendiente de subir/indexar"},
-{f:"blog-investigar-inquilinos-zapopan.html", t:"Investigar Inquilinos en Zapopan y Guadalajara: Guía para Rentar Seguro", u:"https://unobrokers.com.mx/blog-investigar-inquilinos-zapopan.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/blog-investigar-inquilinos-zapopan.html", tag:"blog", tagLabel:"BLOG"},
-// ── Detectada rota — 13 sep 2026: enlazada desde rentar-propiedad-guadalajara.html y captacion-departamentos-venta-zapopan-guadalajara.html, pero el archivo no existe en el repo (verificado 404 contra GitHub raw) ──
-{f:"providencia-guadalajara.html", t:"Vende o Renta tu Casa en Providencia, Guadalajara", u:"https://unobrokers.com.mx/providencia-guadalajara.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/providencia-guadalajara.html", tag:"nuevo", tagLabel:"COLONIA"},
-// Propiedades individuales — fichas de Tokko Broker (control en propiedades-publicadas.md)
-{f:"renta/loft-amueblado-renta-cerca-uag-zapopan.html", t:"Loft amueblado en renta cerca de la UAG, Zapopan | $16,500 MXN [REF UAP8679965]", u:"https://unobrokers.com.mx/renta/loft-amueblado-renta-cerca-uag-zapopan.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/renta/loft-amueblado-renta-cerca-uag-zapopan.html", tag:"nuevo", tagLabel:"PROPIEDAD TOKKO", status:"pending", statusText:"○ Rehecha e indexación solicitada 25 oct 2026 (Google y Bing) · la URL vieja redirige aquí"},
-{f:"depto-renta-sant-uriel-chapalita.html", t:"Departamento en Renta 2 Recámaras, Sant Uriel, Chapalita | $26,000 MXN [REF EB-UD5791]", u:"https://unobrokers.com.mx/depto-renta-sant-uriel-chapalita.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/depto-renta-sant-uriel-chapalita.html", tag:"nuevo", tagLabel:"PROPIEDAD TOKKO"},
-{f:"oficinas-renta-country-club-guadalajara.html", t:"Oficina con 4 Privados en Renta, Country Club | $24,000 MXN c/u [REF UOF9314399]", u:"https://unobrokers.com.mx/oficinas-renta-country-club-guadalajara.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/oficinas-renta-country-club-guadalajara.html", tag:"nuevo", tagLabel:"PROPIEDAD TOKKO"},
-{f:"penthouse-renta-landmark-reserve-puerta-de-hierro.html", t:"Penthouse en Renta 3 Recámaras, The Landmark Reserve | $218,000 MXN [REF UAP8649929]", u:"https://unobrokers.com.mx/penthouse-renta-landmark-reserve-puerta-de-hierro.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/penthouse-renta-landmark-reserve-puerta-de-hierro.html", tag:"nuevo", tagLabel:"PROPIEDAD TOKKO"},
-{f:"terreno-industrial-renta-toluquilla-tlaquepaque.html", t:"Terreno Industrial en Renta 5,000 m², Toluquilla | $145,000 MXN [REF ULA8043267]", u:"https://unobrokers.com.mx/terreno-industrial-renta-toluquilla-tlaquepaque.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/terreno-industrial-renta-toluquilla-tlaquepaque.html", tag:"nuevo", tagLabel:"PROPIEDAD TOKKO"},
-{f:"bodega-renta-burg-park-el-salto.html", t:"Bodega en renta en El Salto 2,402 m², 11 m de altura | Burg Park", u:"https://unobrokers.com.mx/bodega-renta-burg-park-el-salto.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/bodega-renta-burg-park-el-salto.html", tag:"nuevo", tagLabel:"RENTA · PROPIEDAD"},
-{f:"terreno-renta-el-bajio-zapopan.html", t:"Terreno en Renta 4,500 m², El Bajío, Zapopan | $110,000 MXN [REF ULA7948834]", u:"https://unobrokers.com.mx/terreno-renta-el-bajio-zapopan.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/terreno-renta-el-bajio-zapopan.html", tag:"nuevo", tagLabel:"PROPIEDAD TOKKO"},
-{f:"estudio-renta-the-lighthouse-puerta-del-valle.html", t:"Estudio Amueblado en Renta, The Lighthouse, Puerta del Valle | $16,800 MXN [REF UAP8424914]", u:"https://unobrokers.com.mx/estudio-renta-the-lighthouse-puerta-del-valle.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/estudio-renta-the-lighthouse-puerta-del-valle.html", tag:"nuevo", tagLabel:"PROPIEDAD TOKKO"},
-{f:"casa-venta-condominio-murcia-puerta-de-hierro.html", t:"Casa en Venta 4 Recámaras, Condominio Murcia, Puerta de Hierro | $24,875,000 MXN [REF EB-TN7192]", u:"https://unobrokers.com.mx/casa-venta-condominio-murcia-puerta-de-hierro.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/casa-venta-condominio-murcia-puerta-de-hierro.html", tag:"nuevo", tagLabel:"PROPIEDAD TOKKO"},
-{f:"lote-comercial-carretera-el-salto.html", t:"Lote Comercial en Venta o Renta, Carretera El Salto | 2,876 m² [Ficha PDF, no Tokko]", u:"https://unobrokers.com.mx/lote-comercial-carretera-el-salto.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/lote-comercial-carretera-el-salto.html", tag:"nuevo", tagLabel:"PROPIEDAD"},
-{f:"departamento-lujo-venta-landmark-puerta-de-hierro.html", t:"Departamento de Lujo en Venta, LandMark, Puerta de Hierro | $18,425,000 MXN [REF UAP7465937]", u:"https://unobrokers.com.mx/departamento-lujo-venta-landmark-puerta-de-hierro.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/departamento-lujo-venta-landmark-puerta-de-hierro.html", tag:"nuevo", tagLabel:"PROPIEDAD TOKKO"},
-{f:"departamento-venta-sant-uriel-chapalita.html", t:"Departamento en Venta 1 Recámara, Torre Sant Uriel, Chapalita | $3,900,000 MXN [REF UAP9481810]", u:"https://unobrokers.com.mx/departamento-venta-sant-uriel-chapalita.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/departamento-venta-sant-uriel-chapalita.html", tag:"nuevo", tagLabel:"PROPIEDAD TOKKO"},
-{f:"departamento-lujo-venta-landmark-reserve-andares.html", t:"Departamento de Lujo en Venta, Landmark Reserve Andares, Piso 25 | $26,280,280 MXN [REF UAP7764270]", u:"https://unobrokers.com.mx/departamento-lujo-venta-landmark-reserve-andares.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/departamento-lujo-venta-landmark-reserve-andares.html", tag:"nuevo", tagLabel:"PROPIEDAD TOKKO"},
-{f:"departamento-venta-jardin-san-ignacio-zapopan.html", t:"Departamento en Venta 2 Recámaras, Jardín de San Ignacio | $4,100,000 MXN [REF UAP9480344]", u:"https://unobrokers.com.mx/departamento-venta-jardin-san-ignacio-zapopan.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/departamento-venta-jardin-san-ignacio-zapopan.html", tag:"nuevo", tagLabel:"PROPIEDAD TOKKO"},
-{f:"terreno-venta-bosques-vallarta-zapopan.html", t:"Terreno en Venta 190 m², Bosques Vallarta, Zona Real | $3,420,000 MXN [REF ULA7767297]", u:"https://unobrokers.com.mx/terreno-venta-bosques-vallarta-zapopan.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/terreno-venta-bosques-vallarta-zapopan.html", tag:"nuevo", tagLabel:"PROPIEDAD TOKKO"},
-{f:"terreno-promocion-los-suenos-diamante-zapopan.html", t:"Terreno en Promoción 531.76 m², Los Sueños Categoría Diamante | $9,172,860 MXN [REF ULA8586909]", u:"https://unobrokers.com.mx/terreno-promocion-los-suenos-diamante-zapopan.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/terreno-promocion-los-suenos-diamante-zapopan.html", tag:"nuevo", tagLabel:"PROPIEDAD TOKKO"},
-// ── Agregada 22 sep 2026 ──
-{f:"preventas-guadalajara-zapopan.html", t:"Departamentos en Preventa en Guadalajara y Zapopan (Vivaria 2360 + NARA Américas)", u:"https://unobrokers.com.mx/preventas-guadalajara-zapopan.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/preventas-guadalajara-zapopan.html", tag:"nuevo", tagLabel:"HUB · PREVENTAS", status:"pending", statusText:"○ Recién creada, pendiente de subir/indexar"},
-// ── Agregadas 23 sep 2026: herramienta de Registro de Clientes (Firebase: uno-brokers-registro) ──
-{f:"registro/index.html", t:"Registro de Clientes — herramienta para asesores (cuenta propia, bloqueo de duplicados: un cliente, un asesor, seguimientos)", u:"https://unobrokers.com.mx/registro/", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/registro/index.html", tag:"nuevo", tagLabel:"HERRAMIENTA ASESORES", status:"pending", statusText:"◐ Uso interno — no indexar"},
-{f:"registro/reportes.html", t:"Reportes de Registro de Clientes — por asesor, con descarga a Excel (solo Rafa)", u:"https://unobrokers.com.mx/registro/reportes.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/registro/reportes.html", tag:"nuevo", tagLabel:"REPORTES", status:"pending", statusText:"◐ Uso interno — no indexar"},
-// ── Agregada 24 sep 2026 ──
-{f:"aliados-uno-brokers.html", t:"Aliados UNO Brokers — Comisión compartida para asesores e inmobiliarias (VIVARIA 2360, NARA Américas, Los Sueños, Parque Nubax)", u:"https://unobrokers.com.mx/aliados-uno-brokers.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/aliados-uno-brokers.html", tag:"nuevo", tagLabel:"ALIADOS · BROKERS", status:"pending", statusText:"○ Recién creada, pendiente de indexar"},
-{f:"renta/departamento-coordenada-central-zapopan.html", t:"Departamento en renta, Coordenada Central 703, Zapopan (1 rec. + estudio) | $16,000 MXN con mantenimiento", u:"https://unobrokers.com.mx/renta/departamento-coordenada-central-zapopan.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/renta/departamento-coordenada-central-zapopan.html", tag:"nuevo", tagLabel:"RENTA · PROPIEDAD", status:"pending", statusText:"○ Actualizada 2 dic 2026 al depto 703 ($16,000) · falta pedir indexación en Google"},
-{f:"renta/casa-en-renta-vallarta-universidad-zapopan.html", t:"Casa en renta en Vallarta Universidad, Zapopan (Ricardo Güiraldes 5584) | $20,000 MXN [REF UHO12841909]", u:"https://unobrokers.com.mx/renta/casa-en-renta-vallarta-universidad-zapopan.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/renta/casa-en-renta-vallarta-universidad-zapopan.html", tag:"nuevo", tagLabel:"RENTA · PROPIEDAD", status:"pending", statusText:"○ Publicada 28 oct 2026 · falta pedir indexación en Google"},
-{f:"venta/casa-en-venta-vallarta-universidad-zapopan.html", t:"Casa en venta en Vallarta Universidad, Zapopan (Ricardo Güiraldes 5584) | $7,850,000 MXN [REF UHO12841909]", u:"https://unobrokers.com.mx/venta/casa-en-venta-vallarta-universidad-zapopan.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/venta/casa-en-venta-vallarta-universidad-zapopan.html", tag:"nuevo", tagLabel:"VENTA · PROPIEDAD", status:"pending", statusText:"○ Publicada 29 oct 2026 · falta pedir indexación en Google"},
-{f:"venta/casa-en-venta-rancho-contento-zapopan.html", t:"Casa en venta en Rancho Contento, Zapopan (una planta, 910 m² terreno) | $22,900,000 MXN", u:"https://unobrokers.com.mx/venta/casa-en-venta-rancho-contento-zapopan.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/venta/casa-en-venta-rancho-contento-zapopan.html", tag:"nuevo", tagLabel:"VENTA · PROPIEDAD", status:"pending", statusText:"○ Publicada 2 dic 2026 · falta pedir indexación en Google"},
-{f:"venta/casa-en-venta-jardines-del-bosque-guadalajara.html", t:"Casa en venta en Jardines del Bosque, Guadalajara (Horizonte 1155, para remodelar o terreno, 360 m²) | $10,900,000 MXN negociable [REF JB-HORIZONTE]", u:"https://unobrokers.com.mx/venta/casa-en-venta-jardines-del-bosque-guadalajara.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/venta/casa-en-venta-jardines-del-bosque-guadalajara.html", tag:"nuevo", tagLabel:"VENTA · PROPIEDAD", status:"pending", statusText:"○ Publicada 9 dic 2026 · indexación pedida en Google el 9 dic · 20 fotos"},
-// ── Agregada 18 oct 2026 ──
-{f:"departamentos-en-venta-zapopan-capital-norte.html", t:"Departamentos en venta en Zapopan, Capital Norte (Agatha Capital) | 2 recámaras, 58–72 m², enganche desde 10%", u:"https://unobrokers.com.mx/departamentos-en-venta-zapopan-capital-norte.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/departamentos-en-venta-zapopan-capital-norte.html", tag:"nuevo", tagLabel:"VENTA · DESARROLLO", status:"pending", statusText:"○ Pendiente de indexar (sin enlace desde otras páginas ni en sitemap al 18 oct)"},
-// ── Agregada 26 sep 2026 ──
-{f:"terrenos-venta-puerto-vallarta-nuevo-vallarta-las-tecas.html", t:"Las Tecas Distrito Vivo — Terrenos en venta cerca de Puerto Vallarta y Nuevo Vallarta (Bahía de Banderas, Nayarit)", u:"https://unobrokers.com.mx/terrenos-venta-puerto-vallarta-nuevo-vallarta-las-tecas.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/terrenos-venta-puerto-vallarta-nuevo-vallarta-las-tecas.html", tag:"nuevo", tagLabel:"TERRENOS · NAYARIT", status:"pending", statusText:"○ Indexación solicitada 26 sep 2026"},
-// ── Agregada 8 oct 2026 ──
-{f:"departamento-renta-la-cite-santa-fe-cdmx.html", t:"Departamento en renta en La Cité, Santa Fe CDMX | $16,500 MXN [REF UAP11814001]", u:"https://unobrokers.com.mx/departamento-renta-la-cite-santa-fe-cdmx.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/departamento-renta-la-cite-santa-fe-cdmx.html", tag:"nuevo", tagLabel:"RENTA · CDMX", status:"pending", statusText:"○ Recién creada, pendiente de indexar"},
-// Agregadas 4 oct 2026: fichas para asesores, fichas de propiedad y guías que faltaban (redirecciones no incluidas)
-{f:"ficha-nara-americas.html", t:"Ficha NARA Américas | Departamentos y oficinas en preventa, Zapopan", u:"https://unobrokers.com.mx/ficha-nara-americas.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/ficha-nara-americas.html", tag:"nuevo", tagLabel:"FICHA · ASESORES", status:"ok", statusText:"✓ Botón Compartir como asesor · noindex a propósito (no pedir indexación)"},
-{f:"ficha-vivaria-2360.html", t:"Ficha VIVARIA 2360 | Departamentos en preventa, San Antonio, Guadalajara", u:"https://unobrokers.com.mx/ficha-vivaria-2360.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/ficha-vivaria-2360.html", tag:"nuevo", tagLabel:"FICHA · ASESORES", status:"ok", statusText:"✓ Botón Compartir como asesor · noindex a propósito (no pedir indexación)"},
-{f:"casa-de-lujo-en-venta-en-zapopan-los-suenos-residencial-zona-bajio.html", t:"Casa de lujo en venta en Zapopan – Los Sueños Residencial | Zona", u:"https://unobrokers.com.mx/casa-de-lujo-en-venta-en-zapopan-los-suenos-residencial-zona-bajio.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/casa-de-lujo-en-venta-en-zapopan-los-suenos-residencial-zona-bajio.html", tag:"nuevo", tagLabel:"PROPIEDAD"},
-{f:"casa-en-venta-en-colonia-lafayette-guadalajara-ideal-oficinas-y-comerc.html", t:"Casa en Venta en Colonia Lafayette Guadalajara | Ideal Oficinas y", u:"https://unobrokers.com.mx/casa-en-venta-en-colonia-lafayette-guadalajara-ideal-oficinas-y-comerc.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/casa-en-venta-en-colonia-lafayette-guadalajara-ideal-oficinas-y-comerc.html", tag:"nuevo", tagLabel:"PROPIEDAD"},
-{f:"casa-en-venta-en-las-canadas-zapopan-coto-la-noria.html", t:"Casa en Venta en Las Cañadas, Zapopan | Coto La Noria", u:"https://unobrokers.com.mx/casa-en-venta-en-las-canadas-zapopan-coto-la-noria.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/casa-en-venta-en-las-canadas-zapopan-coto-la-noria.html", tag:"nuevo", tagLabel:"PROPIEDAD"},
-{f:"casa-en-venta-en-puerta-de-hierro-zapopan-coto-murcia-4-recamaras.html", t:"Casa en venta en Puerta de Hierro, Zapopan – Coto Murcia | 4 recá", u:"https://unobrokers.com.mx/casa-en-venta-en-puerta-de-hierro-zapopan-coto-murcia-4-recamaras.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/casa-en-venta-en-puerta-de-hierro-zapopan-coto-murcia-4-recamaras.html", tag:"nuevo", tagLabel:"PROPIEDAD"},
-{f:"casa-nueva-en-venta-cerca-de-valdepenas-en-zapopan-coto-con-alberca-y-.html", t:"Casa Nueva en Venta cerca de Valdepeñas en Zapopan | Coto con Alb", u:"https://unobrokers.com.mx/casa-nueva-en-venta-cerca-de-valdepenas-en-zapopan-coto-con-alberca-y-.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/casa-nueva-en-venta-cerca-de-valdepenas-en-zapopan-coto-con-alberca-y-.html", tag:"nuevo", tagLabel:"PROPIEDAD"},
-{f:"colinas-de-san-javier-zapopan.html", t:"Vende o Renta tu Casa en Colinas de San Javier, Zapopan", u:"https://unobrokers.com.mx/colinas-de-san-javier-zapopan.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/colinas-de-san-javier-zapopan.html", tag:"landing", tagLabel:"COLONIA"},
-{f:"departamento-en-venta-en-lighthouse-zapopan-piso-19-lock-off.html", t:"Departamento en venta en Lighthouse Zapopan | Piso 19 Lock-Off", u:"https://unobrokers.com.mx/departamento-en-venta-en-lighthouse-zapopan-piso-19-lock-off.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/departamento-en-venta-en-lighthouse-zapopan-piso-19-lock-off.html", tag:"nuevo", tagLabel:"PROPIEDAD"},
-{f:"departamento-en-venta-inversion-the-lighthouse-puerta-del-valle-zapopa.html", t:"Departamento en venta inversión The Lighthouse Puerta del Valle Z", u:"https://unobrokers.com.mx/departamento-en-venta-inversion-the-lighthouse-puerta-del-valle-zapopa.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/departamento-en-venta-inversion-the-lighthouse-puerta-del-valle-zapopa.html", tag:"nuevo", tagLabel:"PROPIEDAD"},
-{f:"departamentos-en-venta-en-zapopan-duo-24-desarrollo.html", t:"Departamentos en venta en Zapopan | DÚO 24 Desarrollo", u:"https://unobrokers.com.mx/departamentos-en-venta-en-zapopan-duo-24-desarrollo.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/departamentos-en-venta-en-zapopan-duo-24-desarrollo.html", tag:"nuevo", tagLabel:"PROPIEDAD"},
-{f:"departamentos-en-venta-torre-bohema-zapopan-entrega-inmediata.html", t:"Departamentos en Venta Torre Bohema Zapopan – Entrega Inmediata", u:"https://unobrokers.com.mx/departamentos-en-venta-torre-bohema-zapopan-entrega-inmediata.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/departamentos-en-venta-torre-bohema-zapopan-entrega-inmediata.html", tag:"nuevo", tagLabel:"PROPIEDAD"},
-{f:"departamentos-en-venta-zona-real-junto-a-palma-real-con-terraza-y-elev.html", t:"Departamentos en venta Zona Real, junto a Palma Real, con terraza", u:"https://unobrokers.com.mx/departamentos-en-venta-zona-real-junto-a-palma-real-con-terraza-y-elev.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/departamentos-en-venta-zona-real-junto-a-palma-real-con-terraza-y-elev.html", tag:"nuevo", tagLabel:"PROPIEDAD"},
-{f:"departamentos-nuevos-cerca-de-valle-real-solares-y-palma-real.html", t:"Departamentos nuevos cerca de Valle Real, Solares y Palma Real", u:"https://unobrokers.com.mx/departamentos-nuevos-cerca-de-valle-real-solares-y-palma-real.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/departamentos-nuevos-cerca-de-valle-real-solares-y-palma-real.html", tag:"nuevo", tagLabel:"PROPIEDAD"},
-{f:"local-comercial-en-preventa-guadalajara-altare-av-mexico.html", t:"Local Comercial en Preventa Guadalajara | Altare Av. México", u:"https://unobrokers.com.mx/local-comercial-en-preventa-guadalajara-altare-av-mexico.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/local-comercial-en-preventa-guadalajara-altare-av-mexico.html", tag:"nuevo", tagLabel:"PROPIEDAD"},
-{f:"local-comercial-en-preventa-sobre-av-americas-zapopan-291-m2.html", t:"Local Comercial en Preventa sobre Av. Américas, Zapopan | 291 m²", u:"https://unobrokers.com.mx/local-comercial-en-preventa-sobre-av-americas-zapopan-291-m2.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/local-comercial-en-preventa-sobre-av-americas-zapopan-291-m2.html", tag:"nuevo", tagLabel:"PROPIEDAD"},
-{f:"locales-comerciales-en-renta-plaza-norte-capital-norte-zapopan-ulo8424857.html", t:"Local Plaza Norte $13,860/mes (Ref 4857) | Zapopan", u:"https://unobrokers.com.mx/locales-comerciales-en-renta-plaza-norte-capital-norte-zapopan-ulo8424857.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/locales-comerciales-en-renta-plaza-norte-capital-norte-zapopan-ulo8424857.html", tag:"nuevo", tagLabel:"PROPIEDAD"},
-{f:"locales-comerciales-en-renta-plaza-norte-capital-norte-zapopan-ulo8424875.html", t:"Local Plaza Norte $13,860/mes (Ref 4875) | Zapopan", u:"https://unobrokers.com.mx/locales-comerciales-en-renta-plaza-norte-capital-norte-zapopan-ulo8424875.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/locales-comerciales-en-renta-plaza-norte-capital-norte-zapopan-ulo8424875.html", tag:"nuevo", tagLabel:"PROPIEDAD"},
-{f:"locales-comerciales-en-renta-plaza-norte-capital-norte-zapopan.html", t:"Local Plaza Norte $15,246/mes | Zapopan", u:"https://unobrokers.com.mx/locales-comerciales-en-renta-plaza-norte-capital-norte-zapopan.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/locales-comerciales-en-renta-plaza-norte-capital-norte-zapopan.html", tag:"nuevo", tagLabel:"PROPIEDAD"},
-{f:"loft-amueblado-en-renta-the-lighthouse-zapopan.html", t:"Loft amueblado en renta – THE LIGHTHOUSE, Zapopan", u:"https://unobrokers.com.mx/loft-amueblado-en-renta-the-lighthouse-zapopan.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/loft-amueblado-en-renta-the-lighthouse-zapopan.html", tag:"nuevo", tagLabel:"PROPIEDAD"},
-{f:"loft-en-renta-36-m2-en-the-lighthouse-zapopan.html", t:"Loft en Renta – 36 m² en The Lighthouse, Zapopan", u:"https://unobrokers.com.mx/loft-en-renta-36-m2-en-the-lighthouse-zapopan.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/loft-en-renta-36-m2-en-the-lighthouse-zapopan.html", tag:"nuevo", tagLabel:"PROPIEDAD"},
-{f:"lope-de-vega-182.html", t:"Lope de Vega 182: preventa de suites y lofts desde $2.2 MDP (fideicomitente $1.77 MDP)", u:"https://unobrokers.com.mx/lope-de-vega-182.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/lope-de-vega-182.html", tag:"landing", tagLabel:"LANDING DE VENTAS"},
-{f:"lotes-industriales-en-venta-parque-nubax-corredor-el-salto-jalisco.html", t:"Lotes Industriales en Venta · Parque Nubax · Corredor El Salto, J", u:"https://unobrokers.com.mx/lotes-industriales-en-venta-parque-nubax-corredor-el-salto-jalisco.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/lotes-industriales-en-venta-parque-nubax-corredor-el-salto-jalisco.html", tag:"nuevo", tagLabel:"PROPIEDAD"},
-{f:"oficinas-en-preventa-nara-americas-corredor-americas-zapopan.html", t:"Oficinas en Preventa NARA Américas, Corredor Américas Zapopan", u:"https://unobrokers.com.mx/oficinas-en-preventa-nara-americas-corredor-americas-zapopan.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/oficinas-en-preventa-nara-americas-corredor-americas-zapopan.html", tag:"nuevo", tagLabel:"PROPIEDAD"},
-{f:"penthouse-the-landmark-puerta-de-hierro.html", t:"Penthouse de Lujo en Venta, The Landmark, Puerta de Hierro", u:"https://unobrokers.com.mx/penthouse-the-landmark-puerta-de-hierro.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/penthouse-the-landmark-puerta-de-hierro.html", tag:"nuevo", tagLabel:"PROPIEDAD"},
-{f:"residencia-en-venta-en-puerta-de-hierro-zapopan-coto-murcia.html", t:"Residencia en venta en Puerta de Hierro Zapopan | Coto Murcia", u:"https://unobrokers.com.mx/residencia-en-venta-en-puerta-de-hierro-zapopan-coto-murcia.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/residencia-en-venta-en-puerta-de-hierro-zapopan-coto-murcia.html", tag:"nuevo", tagLabel:"PROPIEDAD"},
-{f:"terreno-comercial-en-venta-en-av-vallarta-zapopan.html", t:"Terreno comercial en venta en Av. Vallarta, Zapopan", u:"https://unobrokers.com.mx/terreno-comercial-en-venta-en-av-vallarta-zapopan.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/terreno-comercial-en-venta-en-av-vallarta-zapopan.html", tag:"nuevo", tagLabel:"PROPIEDAD"},
-{f:"terreno-diamante-venta-zapopan-522-m2-los-suenos-lote-38.html", t:"Terreno 522 m² en venta en Zapopan · Los Sueños Lote 38", u:"https://unobrokers.com.mx/terreno-diamante-venta-zapopan-522-m2-los-suenos-lote-38.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/terreno-diamante-venta-zapopan-522-m2-los-suenos-lote-38.html", tag:"nuevo", tagLabel:"PROPIEDAD"},
-{f:"terreno-en-renta-tepic-zona-lago-david-552-m2-35-000-mes.html", t:"Terreno en Renta Tepic – Zona Lago David | 552 m² | $35,000/mes", u:"https://unobrokers.com.mx/terreno-en-renta-tepic-zona-lago-david-552-m2-35-000-mes.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/terreno-en-renta-tepic-zona-lago-david-552-m2-35-000-mes.html", tag:"nuevo", tagLabel:"PROPIEDAD"},
-{f:"terreno-en-venta-15-000-m2-en-nextipac-zapopan-con-casa-y-bodega.html", t:"Terreno en Venta 15,000 m² en Nextipac, Zapopan – Con Casa y Bode", u:"https://unobrokers.com.mx/terreno-en-venta-15-000-m2-en-nextipac-zapopan-con-casa-y-bodega.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/terreno-en-venta-15-000-m2-en-nextipac-zapopan-con-casa-y-bodega.html", tag:"nuevo", tagLabel:"PROPIEDAD"},
-{f:"terreno-venta-zapopan-448-m2-los-suenos-lote-60.html", t:"Terreno 449 m² en venta en Zapopan · Los Sueños Lote 60", u:"https://unobrokers.com.mx/terreno-venta-zapopan-448-m2-los-suenos-lote-60.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/terreno-venta-zapopan-448-m2-los-suenos-lote-60.html", tag:"nuevo", tagLabel:"PROPIEDAD"},
-{f:"terreno-venta-zapopan-463-m2-los-suenos-lote-82.html", t:"Terreno 464 m² en venta en Zapopan · Los Sueños Lote 82", u:"https://unobrokers.com.mx/terreno-venta-zapopan-463-m2-los-suenos-lote-82.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/terreno-venta-zapopan-463-m2-los-suenos-lote-82.html", tag:"nuevo", tagLabel:"PROPIEDAD"},
-{f:"terreno-venta-zapopan-511-m2-los-suenos-lote-2.html", t:"Terreno 511 m² en venta en Zapopan · Los Sueños Lote 2", u:"https://unobrokers.com.mx/terreno-venta-zapopan-511-m2-los-suenos-lote-2.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/terreno-venta-zapopan-511-m2-los-suenos-lote-2.html", tag:"nuevo", tagLabel:"PROPIEDAD"},
-{f:"terreno-venta-zapopan-572-m2-los-suenos-lote-48.html", t:"Terreno 572 m² en venta en Zapopan · Los Sueños Lote 48", u:"https://unobrokers.com.mx/terreno-venta-zapopan-572-m2-los-suenos-lote-48.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/terreno-venta-zapopan-572-m2-los-suenos-lote-48.html", tag:"nuevo", tagLabel:"PROPIEDAD"},
-{f:"terreno-venta-zapopan-612-m2-los-suenos-lote-8.html", t:"Terreno 612 m² en venta en Zapopan · Los Sueños Lote 8", u:"https://unobrokers.com.mx/terreno-venta-zapopan-612-m2-los-suenos-lote-8.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/terreno-venta-zapopan-612-m2-los-suenos-lote-8.html", tag:"nuevo", tagLabel:"PROPIEDAD"},
-{f:"aportacion-terrenos-guadalajara-zapopan.html", t:"Aporta tu terreno para desarrollo vertical en Guadalajara", u:"https://unobrokers.com.mx/aportacion-terrenos-guadalajara-zapopan.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/aportacion-terrenos-guadalajara-zapopan.html", tag:"landing", tagLabel:"GUÍA"},
-{f:"departamentos-amueblados-renta-guadalajara-zapopan.html", t:"Departamentos amueblados en renta en Guadalajara y Zapopan", u:"https://unobrokers.com.mx/departamentos-amueblados-renta-guadalajara-zapopan.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/departamentos-amueblados-renta-guadalajara-zapopan.html", tag:"landing", tagLabel:"GUÍA"},
-{f:"departamentos-en-renta-guadalajara-zapopan.html", t:"Departamentos en Renta en Guadalajara y Zapopan", u:"https://unobrokers.com.mx/departamentos-en-renta-guadalajara-zapopan.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/departamentos-en-renta-guadalajara-zapopan.html", tag:"landing", tagLabel:"GUÍA"},
-{f:"documentos-para-vender-casa-jalisco.html", t:"¿Qué documentos necesito para vender mi casa en Jalisco? Lista 2026", u:"https://unobrokers.com.mx/documentos-para-vender-casa-jalisco.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/documentos-para-vender-casa-jalisco.html", tag:"landing", tagLabel:"GUÍA"},
-{f:"comprar-terreno-construir-casa-zapopan.html", t:"Comprar terreno para construir tu casa en Zapopan — Guía 2026", u:"https://unobrokers.com.mx/comprar-terreno-construir-casa-zapopan.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/comprar-terreno-construir-casa-zapopan.html", tag:"nuevo", tagLabel:"GUÍA · TERRENOS"},
-{f:"vender-casa-heredada-guadalajara-zapopan.html", t:"Vender una casa heredada en Guadalajara y Zapopan — Guía 2026", u:"https://unobrokers.com.mx/vender-casa-heredada-guadalajara-zapopan.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/vender-casa-heredada-guadalajara-zapopan.html", tag:"nuevo", tagLabel:"GUÍA"},
-{f:"aviso-de-privacidad.html", t:"Aviso de Privacidad — UNO Brokers", u:"https://unobrokers.com.mx/aviso-de-privacidad.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/aviso-de-privacidad.html", tag:"landing", tagLabel:"LEGAL"},
-{f:"mudarse-de-cdmx-a-zapopan.html", t:"Mudarse de CDMX a Zapopan: construye tu casa con jardín", u:"https://unobrokers.com.mx/mudarse-de-cdmx-a-zapopan.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/mudarse-de-cdmx-a-zapopan.html", tag:"landing", tagLabel:"GUÍA"},
-{f:"pool-de-rentas-fractional-guadalajara-zapopan.html", t:"Pool de Rentas y Fractional en Guadalajara desde $500,000", u:"https://unobrokers.com.mx/pool-de-rentas-fractional-guadalajara-zapopan.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/pool-de-rentas-fractional-guadalajara-zapopan.html", tag:"landing", tagLabel:"GUÍA"},
-{f:"renta-sin-fiador-guadalajara-zapopan.html", t:"Renta Departamento sin Fiador en Guadalajara y Zapopan", u:"https://unobrokers.com.mx/renta-sin-fiador-guadalajara-zapopan.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/renta-sin-fiador-guadalajara-zapopan.html", tag:"landing", tagLabel:"GUÍA"},
-{f:"transaccion-notarial-vs-justicia-alternativa-renta.html", t:"Transacción Notarial vs Justicia Alternativa en Jalisco", u:"https://unobrokers.com.mx/transaccion-notarial-vs-justicia-alternativa-renta.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/transaccion-notarial-vs-justicia-alternativa-renta.html", tag:"landing", tagLabel:"GUÍA"},
-{f:"vender-casa-con-adeudo-infonavit-hipoteca-guadalajara.html", t:"Vender casa con adeudo Infonavit o hipoteca en Guadalajara", u:"https://unobrokers.com.mx/vender-casa-con-adeudo-infonavit-hipoteca-guadalajara.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/vender-casa-con-adeudo-infonavit-hipoteca-guadalajara.html", tag:"landing", tagLabel:"GUÍA"},
-// ── Agregadas 10 oct 2026: crédito hipotecario ──
-{f:"calculadora-credito-hipotecario.html", t:"Calculadora de crédito hipotecario 2026 — Compara 8 bancos en México (mensualidad, cuánto me prestan, liquidez, solicitud en línea)", u:"https://unobrokers.com.mx/calculadora-credito-hipotecario.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/calculadora-credito-hipotecario.html", tag:"nuevo", tagLabel:"HERRAMIENTA · CRÉDITO", status:"pending", statusText:"○ Indexación solicitada 10 oct 2026"},
-{f:"credito-hipotecario-guadalajara-zapopan.html", t:"Crédito hipotecario en Guadalajara — Tasas octubre 2026 por banco", u:"https://unobrokers.com.mx/credito-hipotecario-guadalajara-zapopan.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/credito-hipotecario-guadalajara-zapopan.html", tag:"nuevo", tagLabel:"CRÉDITO · TASAS", status:"pending", statusText:"○ Recién creada, pendiente de indexar (actualizar tasas cada mes)"},
-// ── Agregadas 15 oct 2026: páginas que faltaban en el índice ──
-{f:"binvest.html", t:"Portafolio BINVEST: departamentos, casas y terrenos en venta en Guadalajara y Zapopan", u:"https://unobrokers.com.mx/binvest.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/binvest.html", tag:"nuevo", tagLabel:"PORTAFOLIO · BINVEST"},
-{f:"nara-americas.html", t:"NARA Américas — Departamentos y oficinas en preventa, Zapopan", u:"https://unobrokers.com.mx/nara-americas.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/nara-americas.html", tag:"nuevo", tagLabel:"DESARROLLO"},
-{f:"ficha-los-suenos-residencial.html", t:"Ficha Los Sueños Residencial | 6 terrenos de mejor precio, financiamiento directo o crédito", u:"https://unobrokers.com.mx/ficha-los-suenos-residencial.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/ficha-los-suenos-residencial.html", tag:"nuevo", tagLabel:"FICHA · ASESORES", status:"ok", statusText:"✓ Asesor pone sus datos · noindex a propósito (no pedir indexación)"},
-{f:"inmobiliaria-san-jose-insurgentes-cdmx.html", t:"Inmobiliaria en San José Insurgentes, CDMX — Renta, venta y administración", u:"https://unobrokers.com.mx/inmobiliaria-san-jose-insurgentes-cdmx.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/inmobiliaria-san-jose-insurgentes-cdmx.html", tag:"nuevo", tagLabel:"ZONA · CDMX"},
-{f:"alerta-registral-certificado-libertad-gravamen-jalisco.html", t:"Alerta Registral y Certificado de Libertad de Gravamen Jalisco (pago en línea)", u:"https://unobrokers.com.mx/alerta-registral-certificado-libertad-gravamen-jalisco.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/alerta-registral-certificado-libertad-gravamen-jalisco.html", tag:"nuevo", tagLabel:"PRODUCTO · STRIPE"},
-{f:"reporte-valor-mercado-herencia-divorcio.html", t:"Reporte de valor de mercado para herencias, divorcios y copropiedad", u:"https://unobrokers.com.mx/reporte-valor-mercado-herencia-divorcio.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/reporte-valor-mercado-herencia-divorcio.html", tag:"nuevo", tagLabel:"PRODUCTO · STRIPE"},
-{f:"cos-cus-cuanto-puedo-construir-jalisco.html", t:"COS y CUS en Jalisco: ¿Cuánto puedo construir en mi terreno? + Análisis de valor residual", u:"https://unobrokers.com.mx/cos-cus-cuanto-puedo-construir-jalisco.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/cos-cus-cuanto-puedo-construir-jalisco.html", tag:"nuevo", tagLabel:"HERRAMIENTA · TERRENOS"},
-{f:"blog/index.html", t:"Blog UNO Brokers — Guías, contratos y fiscal para propietarios", u:"https://unobrokers.com.mx/blog/", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/blog/index.html", tag:"blog", tagLabel:"BLOG"},
-{f:"blog/fideicomiso-inmuebles-familiares.html", t:"Fideicomiso para inmuebles familiares en Jalisco: ventajas, costos y ley", u:"https://unobrokers.com.mx/blog/fideicomiso-inmuebles-familiares.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/blog/fideicomiso-inmuebles-familiares.html", tag:"blog", tagLabel:"BLOG"},
-{f:"precio-metro-cuadrado-guadalajara-zapopan-2026.html", t:"Precio por m² en Guadalajara y Zapopan por colonia, octubre 2026", u:"https://unobrokers.com.mx/precio-metro-cuadrado-guadalajara-zapopan-2026.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/precio-metro-cuadrado-guadalajara-zapopan-2026.html", tag:"nuevo", tagLabel:"MERCADO · DATOS"},
-{f:"glosario-inmobiliario-jalisco.html", t:"Glosario inmobiliario de Jalisco: 58 términos explicados", u:"https://unobrokers.com.mx/glosario-inmobiliario-jalisco.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/glosario-inmobiliario-jalisco.html", tag:"nuevo", tagLabel:"GUÍA"},
-{f:"sobre-uno-brokers.html", t:"Sobre UNO Brokers: inmobiliaria en Zapopan desde 1995", u:"https://unobrokers.com.mx/sobre-uno-brokers.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/sobre-uno-brokers.html", tag:"nuevo", tagLabel:"QUIÉNES SOMOS"},
-{f:"llms.txt", t:"llms.txt — índice del sitio para inteligencias artificiales", u:"https://unobrokers.com.mx/llms.txt", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/llms.txt", tag:"nuevo", tagLabel:"GEO"},
-{f:"indexnow-enviar.html", t:"Herramienta privada: avisar a Bing (IndexNow)", u:"https://unobrokers.com.mx/indexnow-enviar.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/indexnow-enviar.html", tag:"nuevo", tagLabel:"HERRAMIENTA · INDEXNOW"},
-{f:"blog/contrato-renta-clausulas-2026.html", t:"Contrato de renta en Guadalajara: cláusulas que te protegen", u:"https://unobrokers.com.mx/blog/contrato-renta-clausulas-2026.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/blog/contrato-renta-clausulas-2026.html", tag:"blog", tagLabel:"BLOG"},
-{f:"blog/invertir-en-preventa.html", t:"Invertir en preventa en Guadalajara: qué revisar antes", u:"https://unobrokers.com.mx/blog/invertir-en-preventa.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/blog/invertir-en-preventa.html", tag:"blog", tagLabel:"BLOG"},
-{f:"blog/isr-venta-propiedad-2026.html", t:"ISR al vender tu casa en 2026: cuánto pagas y cómo exentarlo", u:"https://unobrokers.com.mx/blog/isr-venta-propiedad-2026.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/blog/isr-venta-propiedad-2026.html", tag:"blog", tagLabel:"BLOG"},
-{f:"blog/precio-correcto-vender-casa.html", t:"Precio correcto para vender tu casa en Guadalajara y Zapopan", u:"https://unobrokers.com.mx/blog/precio-correcto-vender-casa.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/blog/precio-correcto-vender-casa.html", tag:"blog", tagLabel:"BLOG"},
-{f:"blog/zonas-zapopan-comparacion.html", t:"Dónde comprar en Zapopan: comparación de zonas 2026", u:"https://unobrokers.com.mx/blog/zonas-zapopan-comparacion.html", dl:"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/blog/zonas-zapopan-comparacion.html", tag:"blog", tagLabel:"BLOG"},
+// CÓMO AGREGAR UNA PÁGINA: una línea en "items": n=nombre, c=categoría (ver CATS), g=desarrollo (solo si c es "desarrollos"), f=archivo, u=liga, dl=descarga
+const CATS=[["desarrollos","🏗️ Desarrollos"],["renta","🔑 En renta"],["venta","🏠 En venta"],["terrenos","🌳 Terrenos"],["locales","🏬 Locales, oficinas y bodegas"],["servicios","🤝 Servicios y propietarios"],["herr","🧮 Calculadoras y herramientas"],["guias","📚 Guías y blog"],["zonas","📍 Colonias y zonas"],["asesores","👥 Asesores y uso interno"],["otros","🔗 Otros sitios"],["archivo","🗄️ Archivo (ya no se usan)"]];
+const GRUPOS=["Lope de Vega 182","NARA Américas","Los Sueños Residencial","Parque Nubax","The Lighthouse","Preventas y otros desarrollos"];
+// Tarjetas principales de arriba
+const FAV=[
+ {
+  "sec": "Todo UNO Brokers (enlaces)",
+  "u": "https://unobrokers.com.mx/links.html"
+ },
+ {
+  "sec": "NARA Américas",
+  "u": "https://unobrokers.com.mx/nara-americas.html"
+ },
+ {
+  "sec": "Lope de Vega 182",
+  "u": "https://unobrokers.com.mx/lope-de-vega-182.html"
+ },
+ {
+  "sec": "Preventas (todas)",
+  "u": "https://unobrokers.com.mx/preventas-guadalajara-zapopan.html"
+ },
+ {
+  "sec": "Los Sueños Residencial",
+  "u": "https://unobrokers.com.mx/los-suenos-residencial.html"
+ },
+ {
+  "sec": "Parque Nubax",
+  "u": "https://unobrokers.com.mx/parque-nubax.html"
+ },
+ {
+  "sec": "Agatha · Capital Norte",
+  "u": "https://unobrokers.com.mx/departamentos-en-venta-zapopan-capital-norte.html"
+ },
+ {
+  "sec": "Las Tecas · Vallarta",
+  "u": "https://unobrokers.com.mx/terrenos-venta-puerto-vallarta-nuevo-vallarta-las-tecas.html"
+ },
+ {
+  "sec": "Plaza Norte · Locales",
+  "u": "https://unobrokers.com.mx/plaza-norte-locales-en-renta-capital-norte-zapopan.html"
+ },
+ {
+  "sec": "Local Av. Patria · Renta",
+  "u": "https://unobrokers.com.mx/renta/local-comercial-renta-av-patria-zapopan.html"
+ },
+ {
+  "sec": "The Lighthouse",
+  "u": "https://rgarcia784-alt.github.io/lighthouse-zapopan/"
+ },
+ {
+  "sec": "BINVEST (portafolio)",
+  "u": "https://unobrokers.com.mx/binvest.html"
+ },
+ {
+  "sec": "Casa Vallarta Universidad · Renta / oficina",
+  "u": "https://unobrokers.com.mx/renta/casa-en-renta-vallarta-universidad-zapopan.html"
+ },
+ {
+  "sec": "Coordenada Central · Renta",
+  "u": "https://unobrokers.com.mx/renta/departamento-coordenada-central-zapopan.html"
+ },
+ {
+  "sec": "Casa Rancho Contento · Venta",
+  "u": "https://unobrokers.com.mx/venta/casa-en-venta-rancho-contento-zapopan.html"
+ },
+ {
+  "sec": "Casa Jardines del Bosque · Venta",
+  "u": "https://unobrokers.com.mx/venta/casa-en-venta-jardines-del-bosque-guadalajara.html"
+ },
+ {
+  "sec": "Penthouse Landmark Reserve · Renta",
+  "u": "https://unobrokers.com.mx/penthouse-renta-landmark-reserve-puerta-de-hierro.html"
+ },
+ {
+  "sec": "Opinión de valor $500 (todo México)",
+  "u": "https://unobrokers.com.mx/opinion-de-valor-en-linea-mexico.html"
+ },
+ {
+  "sec": "Calculadoras para inversionistas (valor residual)",
+  "u": "https://unobrokers.com.mx/calculadora-valor-residual-terreno.html"
+ }
 ];
-function detectarUbicacion(url, item) {
-if (item && item.broken) return {label:'NO EXISTE', cls:'loc-otro'};
-if (url.includes('unobrokers.com.mx')) return {label:'Dominio principal · repo: unobrokers-mx', cls:'loc-principal'};
-if (url.includes('blog.propiedades.unobrokers.mx')) return {label:'Blog (subdominio) · repo: blog-inmobiliario-gdl', cls:'loc-subdominio'};
-if (url.includes('propiedades.unobrokers.mx')) return {label:'Subdominio · repo: landing-inmobiliaria', cls:'loc-subdominio'};
-if (url.includes('web.app')) return {label:'Firebase (CRM)', cls:'loc-firebase'};
-if (url.includes('github.io')) return {label:'GitHub Pages', cls:'loc-github'};
-if (url.includes('netlify.app')) return {label:'Netlify', cls:'loc-netlify'};
-if (url.includes('parquenubax.com.mx')) return {label:'Dominio propio · repo: parque-nubax-industrial', cls:'loc-dominiopropio'};
-return {label:'Otro / dominio propio', cls:'loc-otro'};
-}
-function esDesarrolloClave(it) {
-const texto = (it.f + ' ' + it.t).toLowerCase();
-const claves = ['vivaria', 'nara am', 'nara-am', 'nubax', 'sueños', 'suenos'];
-return claves.some(k => texto.includes(k));
-}
-function esRoto(it) {
-return !!it.broken || it.status === 'broken' || it.tag === 'roto';
-}
-function ordenPrioridad(it) {
-const texto = (it.f + ' ' + it.t).toLowerCase();
-if (texto.includes('vivaria')) return 0;
-if (texto.includes('nara am') || texto.includes('nara-am')) return 1;
-if (texto.includes('nubax')) return 2;
-if (texto.includes('sueños') || texto.includes('suenos')) return 3;
-return 99;
-}
-function ordenarConDestacadosArriba(list) {
-const rotas = list.filter(esRoto).sort((a, b) => a.f.localeCompare(b.f));
-const activos = list.filter(it => !esRoto(it));
-const destacados = activos.filter(esDesarrolloClave)
-.sort((a, b) => ordenPrioridad(a) - ordenPrioridad(b) || a.f.localeCompare(b.f));
-const resto = activos.filter(it => !esDesarrolloClave(it))
-.sort((a, b) => a.f.localeCompare(b.f));
-return { destacados, resto, rotas };
-}
-
-// ⭐ PÁGINAS PARA COMPARTIR: la página principal de cada desarrollo / sección (verde fosforescente)
-const COMPARTIR = [
- {sec:"Todo UNO Brokers (enlaces)", u:"https://unobrokers.com.mx/links.html"},
- {sec:"NARA Américas", u:"https://unobrokers.com.mx/nara-americas.html"},
- {sec:"Preventas (NARA + Lope de Vega)", u:"https://unobrokers.com.mx/preventas-guadalajara-zapopan.html"},
- {sec:"Los Sueños Residencial", u:"https://unobrokers.com.mx/los-suenos-residencial.html"},
- {sec:"Parque Nubax", u:"https://unobrokers.com.mx/parque-nubax.html"},
- {sec:"Agatha · Capital Norte", u:"https://unobrokers.com.mx/departamentos-en-venta-zapopan-capital-norte.html"},
- {sec:"Las Tecas · Vallarta", u:"https://unobrokers.com.mx/terrenos-venta-puerto-vallarta-nuevo-vallarta-las-tecas.html"},
- {sec:"Plaza Norte · Locales", u:"https://unobrokers.com.mx/plaza-norte-locales-en-renta-capital-norte-zapopan.html"},
- {sec:"Local Av. Patria · Renta", u:"https://unobrokers.com.mx/renta/local-comercial-renta-av-patria-zapopan.html"},
- {sec:"The Lighthouse", u:"https://rgarcia784-alt.github.io/lighthouse-zapopan/"},
- {sec:"BINVEST (portafolio)", u:"https://unobrokers.com.mx/binvest.html"},
- {sec:"Casa Vallarta Universidad · Venta", u:"https://unobrokers.com.mx/venta/casa-en-venta-vallarta-universidad-zapopan.html"},
- {sec:"Casa Vallarta Universidad · Renta / oficina", u:"https://unobrokers.com.mx/renta/casa-en-renta-vallarta-universidad-zapopan.html"},
- {sec:"Coordenada Central · Renta", u:"https://unobrokers.com.mx/renta/departamento-coordenada-central-zapopan.html"},
- {sec:"Casa Rancho Contento · Venta", u:"https://unobrokers.com.mx/venta/casa-en-venta-rancho-contento-zapopan.html"},
- {sec:"Casa Jardines del Bosque · Venta", u:"https://unobrokers.com.mx/venta/casa-en-venta-jardines-del-bosque-guadalajara.html"},
- {sec:"Penthouse Landmark Reserve · Renta", u:"https://unobrokers.com.mx/penthouse-renta-landmark-reserve-puerta-de-hierro.html"},
- {sec:"Opinión de valor $500 (todo México)", u:"https://unobrokers.com.mx/opinion-de-valor-en-linea-mexico.html"},
- {sec:"Calculadoras para inversionistas (valor residual)", u:"https://unobrokers.com.mx/calculadora-valor-residual-terreno.html"},
+const items=[
+{"n":"Local comercial en renta en Av. Patria, Zapopan | 641 m²","c":"locales","f":"renta/local-comercial-renta-av-patria-zapopan.html","u":"https://unobrokers.com.mx/renta/local-comercial-renta-av-patria-zapopan.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/renta/local-comercial-renta-av-patria-zapopan.html"},
+{"n":"Lofts en renta en The Lighthouse, Zapopan desde $13,500 | Piso 19","c":"renta","f":"renta/lofts-en-renta-the-lighthouse-zapopan.html","u":"https://unobrokers.com.mx/renta/lofts-en-renta-the-lighthouse-zapopan.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/renta/lofts-en-renta-the-lighthouse-zapopan.html"},
+{"n":"Departamentos en renta cerca de CUCEA, Zapopan | Precios 2026","c":"renta","f":"renta/departamentos-renta-cerca-cucea-zapopan.html","u":"https://unobrokers.com.mx/renta/departamentos-renta-cerca-cucea-zapopan.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/renta/departamentos-renta-cerca-cucea-zapopan.html"},
+{"n":"Casas en renta en Zapopan para familia u oficina | Precios 2026","c":"renta","f":"renta/casas-renta-zapopan-familia-oficina.html","u":"https://unobrokers.com.mx/renta/casas-renta-zapopan-familia-oficina.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/renta/casas-renta-zapopan-familia-oficina.html"},
+{"n":"Inmobiliaria para rentar mi departamento en Zapopan","c":"servicios","f":"inmobiliaria-para-rentar-mi-departamento-zapopan.html","u":"https://unobrokers.com.mx/inmobiliaria-para-rentar-mi-departamento-zapopan.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/inmobiliaria-para-rentar-mi-departamento-zapopan.html"},
+{"n":"Blog UNO Brokers: guías, contratos y fiscal para propietarios","c":"guias","f":"blog/index.html","u":"https://unobrokers.com.mx/blog/","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/blog/index.html"},
+{"n":"Noticias del mercado: Ley Antilavado inmobiliaria 2026 — qué deben hacer los asesores (con formatos)","c":"guias","f":"blog/ley-antilavado-asesores-inmobiliarios-2026.html","u":"https://unobrokers.com.mx/blog/ley-antilavado-asesores-inmobiliarios-2026.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/blog/ley-antilavado-asesores-inmobiliarios-2026.html"},
+{"n":"Noticias del mercado: ¿Dónde suben más las casas en Guadalajara? Plusvalía por municipio 2026","c":"guias","f":"blog/plusvalia-guadalajara-zapopan-tlajomulco-2026.html","u":"https://unobrokers.com.mx/blog/plusvalia-guadalajara-zapopan-tlajomulco-2026.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/blog/plusvalia-guadalajara-zapopan-tlajomulco-2026.html"},
+{"n":"¿Cuánto efectivo puedo usar para comprar una casa en 2026?","c":"guias","f":"blog/limite-efectivo-compra-casa-2026.html","u":"https://unobrokers.com.mx/blog/limite-efectivo-compra-casa-2026.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/blog/limite-efectivo-compra-casa-2026.html"},
+{"n":"Recibo de renta 2026: calculadora de IVA, ISR y retenciones","c":"herr","f":"recibo-de-renta-calculadora-iva-isr.html","u":"https://unobrokers.com.mx/recibo-de-renta-calculadora-iva-isr.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/recibo-de-renta-calculadora-iva-isr.html"},
+{"n":"Capacitación para asesores inmobiliarios en Guadalajara y Zapopan","c":"asesores","f":"capacitacion-asesores-inmobiliarios-guadalajara-zapopan.html","u":"https://unobrokers.com.mx/capacitacion-asesores-inmobiliarios-guadalajara-zapopan.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/capacitacion-asesores-inmobiliarios-guadalajara-zapopan.html"},
+{"n":"Casas en renta y venta en Vallarta Universidad, Zapopan","c":"renta","f":"casas-renta-venta-vallarta-universidad-zapopan.html","u":"https://unobrokers.com.mx/casas-renta-venta-vallarta-universidad-zapopan.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/casas-renta-venta-vallarta-universidad-zapopan.html"},
+{"n":"Terrenos en venta en El Bajío, Zapopan | Precios 2026","c":"terrenos","f":"terrenos-venta-el-bajio-zapopan.html","u":"https://unobrokers.com.mx/terrenos-venta-el-bajio-zapopan.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/terrenos-venta-el-bajio-zapopan.html"},
+{"n":"Terrenos en venta en San Juan de Ocotán, Zapopan","c":"terrenos","f":"terrenos-venta-san-juan-de-ocotan-zapopan.html","u":"https://unobrokers.com.mx/terrenos-venta-san-juan-de-ocotan-zapopan.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/terrenos-venta-san-juan-de-ocotan-zapopan.html"},
+{"n":"Terrenos en coto privado en Zapopan | Desde $8 MDP","c":"terrenos","f":"terrenos-coto-privado-zapopan.html","u":"https://unobrokers.com.mx/terrenos-coto-privado-zapopan.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/terrenos-coto-privado-zapopan.html"},
+{"n":"Calculadora de valor residual: cuánto vale un terreno para desarrollar (casas, deptos, oficinas, locales, bodegas, hotel)","c":"herr","f":"calculadora-valor-residual-terreno.html","u":"https://unobrokers.com.mx/calculadora-valor-residual-terreno.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/calculadora-valor-residual-terreno.html"},
+{"n":"Calculadora de ROI inmobiliario: cuánto ganas al comprar un departamento para rentar","c":"herr","f":"calculadora-roi-inmobiliario.html","u":"https://unobrokers.com.mx/calculadora-roi-inmobiliario.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/calculadora-roi-inmobiliario.html"},
+{"n":"Calculadora de rentabilidad de un departamento en renta (cap rate)","c":"herr","f":"calculadora-rentabilidad-departamento-cap-rate.html","u":"https://unobrokers.com.mx/calculadora-rentabilidad-departamento-cap-rate.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/calculadora-rentabilidad-departamento-cap-rate.html"},
+{"n":"Opinión de valor en línea para todo México — $500 en 24 h (pago con Stripe)","c":"servicios","f":"opinion-de-valor-en-linea-mexico.html","u":"https://unobrokers.com.mx/opinion-de-valor-en-linea-mexico.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/opinion-de-valor-en-linea-mexico.html"},
+{"n":"¿Cuánto efectivo puedo recibir al vender mi casa? Límite 2026 (vendedor)","c":"guias","f":"efectivo-venta-casa-limite-ley.html","u":"https://unobrokers.com.mx/efectivo-venta-casa-limite-ley.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/efectivo-venta-casa-limite-ley.html"},
+{"n":"Noticias del mercado: Banxico baja la tasa a 6.25% — ¿CETES o bienes raíces?","c":"guias","f":"blog/banxico-baja-tasa-cetes-o-bienes-raices-noviembre-2026.html","u":"https://unobrokers.com.mx/blog/banxico-baja-tasa-cetes-o-bienes-raices-noviembre-2026.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/blog/banxico-baja-tasa-cetes-o-bienes-raices-noviembre-2026.html"},
+{"n":"Noticias del mercado: nueva Ley Catastral y Clave Única Catastral 2027 — mitos y verdades","c":"guias","f":"blog/ley-catastral-clave-unica-catastral-2027-mitos-y-verdades.html","u":"https://unobrokers.com.mx/blog/ley-catastral-clave-unica-catastral-2027-mitos-y-verdades.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/blog/ley-catastral-clave-unica-catastral-2027-mitos-y-verdades.html"},
+{"n":"Administración de Rentas en Guadalajara y Zapopan","c":"archivo","f":"administracion-de-rentas.html","u":"https://unobrokers.com.mx/administracion-de-rentas.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/administracion-de-rentas.html"},
+{"n":"Altare Suites · Av. México 2849","c":"desarrollos","f":"altare.html","u":"https://unobrokers.com.mx/altare.html","g":"Preventas y otros desarrollos","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/altare.html"},
+{"n":"¿Por qué tu casa lleva meses vacía? 5 errores comunes al rentar","c":"guias","f":"blog-errores-renta-zapopan.html","u":"https://unobrokers.com.mx/blog-errores-renta-zapopan.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/blog-errores-renta-zapopan.html"},
+{"n":"Cómo comprar o vender tu propiedad sin caer en un fraude","c":"guias","f":"blog-fraudes-compraventa.html","u":"https://unobrokers.com.mx/blog-fraudes-compraventa.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/blog-fraudes-compraventa.html"},
+{"n":"[REDIRIGE A LA NUEVA] ¿Cuánto Cuesta el Metro Cuadrado en Zapopan en 2026?","c":"archivo","f":"precio-metro-cuadrado-zapopan-2026.html","u":"http://blog.propiedades.unobrokers.mx/precio-metro-cuadrado-zapopan-2026.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/blog-inmobiliario-gdl/main/precio-metro-cuadrado-zapopan-2026.html"},
+{"n":"Comprar Departamento en Santa Fe CDMX","c":"venta","f":"busco-departamento-santa-fe-cdmx.html","u":"https://unobrokers.com.mx/busco-departamento-santa-fe-cdmx.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/busco-departamento-santa-fe-cdmx.html"},
+{"n":"Calculadora de ISR por Venta de Propiedad en Guadalajara y Zapopan 2026","c":"herr","f":"calculadora-isr-venta-propiedad.html","u":"https://unobrokers.com.mx/calculadora-isr-venta-propiedad.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/calculadora-isr-venta-propiedad.html"},
+{"n":"Calculadora de Opinión de Valor Inmobiliario en Guadalajara y Zapopan","c":"herr","f":"calculadora-opinion-valor.html","u":"https://unobrokers.com.mx/calculadora-opinion-valor.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/calculadora-opinion-valor.html"},
+{"n":"¿Quieres Vender tu Departamento? Opinión de Valor Gratis en Zapopan y Guadalajara | Uno Brokers","c":"servicios","f":"captacion-departamentos-venta-zapopan-guadalajara.html","u":"https://unobrokers.com.mx/captacion-departamentos-venta-zapopan-guadalajara.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/captacion-departamentos-venta-zapopan-guadalajara.html"},
+{"n":"Rentar mi Propiedad en Zapopan y Guadalajara","c":"archivo","f":"captacion-rentas-zapopan-guadalajara.html","u":"https://unobrokers.com.mx/rentar-propiedad-guadalajara.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/captacion-rentas-zapopan-guadalajara.html"},
+{"n":"Crédito Puente para Desarrolladores Inmobiliarios | UNO Capital","c":"servicios","f":"credito-puente-desarrolladores.html","u":"https://unobrokers.com.mx/credito-puente-desarrolladores.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/credito-puente-desarrolladores.html"},
+{"n":"Departamentos en Bosque Real CDMX – Venta y Renta","c":"zonas","f":"departamentos-bosque-real-cdmx.html","u":"https://unobrokers.com.mx/departamentos-bosque-real-cdmx.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/departamentos-bosque-real-cdmx.html"},
+{"n":"Renta tu Departamento en Santa Fe CDMX","c":"servicios","f":"departamentos-renta-santa-fe-cdmx.html","u":"https://unobrokers.com.mx/departamentos-renta-santa-fe-cdmx.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/departamentos-renta-santa-fe-cdmx.html"},
+{"n":"Vende tu Departamento en Santa Fe CDMX","c":"servicios","f":"departamentos-venta-santa-fe-cdmx.html","u":"https://unobrokers.com.mx/departamentos-venta-santa-fe-cdmx.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/departamentos-venta-santa-fe-cdmx.html"},
+{"n":"Departamentos en Venta en Guadalajara y Zapopan","c":"venta","f":"departamentos-venta-zapopan.html","u":"https://unobrokers.com.mx/departamentos-venta-zapopan.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/departamentos-venta-zapopan.html"},
+{"n":"Comercialización de Desarrollos Inmobiliarios en Guadalajara y Zapopan","c":"desarrollos","f":"desarrollos.html","u":"https://unobrokers.com.mx/desarrollos.html","g":"Preventas y otros desarrollos","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/desarrollos.html"},
+{"n":"¿Qué Propiedad Buscas? Formulario de Calificación para Comprar o Rentar","c":"herr","f":"encuentra-tu-propiedad.html","u":"https://unobrokers.com.mx/encuentra-tu-propiedad.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/encuentra-tu-propiedad.html"},
+{"n":"Generador de Contrato de Compraventa","c":"herr","f":"generador-contrato-compraventa.html","u":"https://unobrokers.com.mx/generador-contrato-compraventa.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/generador-contrato-compraventa.html"},
+{"n":"Generador de Contrato de Arrendamiento","c":"herr","f":"generador-contrato-renta.html","u":"https://unobrokers.com.mx/generador-contrato-renta.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/generador-contrato-renta.html"},
+{"n":"Página de inicio de UNO Brokers","c":"servicios","f":"index.html","u":"https://unobrokers.com.mx/index.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/index.html"},
+{"n":"Inmobiliaria en Guadalajara y Zapopan — Vende, Renta o Compra","c":"servicios","f":"inmobiliaria-guadalajara-zapopan.html","u":"https://unobrokers.com.mx/inmobiliaria-guadalajara-zapopan.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/inmobiliaria-guadalajara-zapopan.html"},
+{"n":"Investigación de Inquilinos Todo México | $999 persona física · $2,200 persona moral","c":"servicios","f":"investigacion-inquilinos.html","u":"https://unobrokers.com.mx/investigacion-inquilinos.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/investigacion-inquilinos.html"},
+{"n":"Departamento de Lujo en Venta en Landmark Reserve, Andares Zapopan – Piso 25","c":"venta","f":"landmark-reserve-andares-piso25.html","u":"https://rgarcia784-alt.github.io/landmark-reserve-andares/","dl":"https://raw.githubusercontent.com/rgarcia784-alt/landmark-reserve-andares/main/index.html"},
+{"n":"Penthouse de Lujo en Renta en Landmark Reserve, Puerta de Hierro – Piso 35","c":"renta","f":"landmark-reserve-ph2-rent.html","u":"https://rgarcia784-alt.github.io/landmark-reserve-ph2-rent/","dl":"https://raw.githubusercontent.com/rgarcia784-alt/landmark-reserve-ph2-rent/main/index.html"},
+{"n":"Penthouse en Venta en Landmark, Puerta de Hierro Zapopan – Piso 33","c":"venta","f":"penthouse-landmark-puerta-de-hierro.html","u":"https://rgarcia784-alt.github.io/landmark-reserve-andares/penthouse-landmark-puerta-de-hierro.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/landmark-reserve-andares/main/penthouse-landmark-puerta-de-hierro.html"},
+{"n":"Todos los enlaces de UNO Brokers","c":"servicios","f":"links.html","u":"https://unobrokers.com.mx/links.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/links.html"},
+{"n":"Los Sueños Residencial · Página principal","c":"desarrollos","f":"los-suenos-residencial.html","u":"https://unobrokers.com.mx/los-suenos-residencial.html","g":"Los Sueños Residencial","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/los-suenos-residencial.html"},
+{"n":"Origina Santa Fe CDMX · Departamentos en venta","c":"desarrollos","f":"origina-santa-fe-cdmx.html","u":"https://unobrokers.com.mx/origina-santa-fe-cdmx.html","g":"Preventas y otros desarrollos","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/origina-santa-fe-cdmx.html"},
+{"n":"Parque Nubax · Página en unobrokers.com.mx","c":"desarrollos","f":"parque-nubax.html","u":"https://unobrokers.com.mx/parque-nubax.html","g":"Parque Nubax","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/parque-nubax.html"},
+{"n":"Parque Nubax · Página principal (parquenubax.com.mx)","c":"desarrollos","f":"parquenubax.com.mx","u":"https://parquenubax.com.mx/","g":"Parque Nubax"},
+{"n":"Portafolio de Propiedades","c":"asesores","f":"portafolio-brokers.html","u":"https://unobrokers.com.mx/portafolio-brokers.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/portafolio-brokers.html"},
+{"n":"Inmobiliaria en Guadalajara y Zapopan","c":"venta","f":"propiedades.html","u":"https://unobrokers.com.mx/propiedades.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/propiedades.html"},
+{"n":"Vender o Rentar en Puerta de Hierro, Zapopan","c":"zonas","f":"puerta-de-hierro.html","u":"https://unobrokers.com.mx/puerta-de-hierro.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/puerta-de-hierro.html"},
+{"n":"Departamentos en Renta Santa Fe CDMX","c":"renta","f":"renta-departamento-santa-fe-cdmx.html","u":"https://unobrokers.com.mx/renta-departamento-santa-fe-cdmx.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/renta-departamento-santa-fe-cdmx.html"},
+{"n":"Renta tu Propiedad en Guadalajara y Zapopan","c":"archivo","f":"rentas.html","u":"https://unobrokers.com.mx/rentas.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/rentas.html"},
+{"n":"Renta tu Propiedad sin Riesgos — Captación de propietarios","c":"archivo","f":"renta-tu-propiedad.html","u":"https://unobrokers.com.mx/renta-tu-propiedad.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/renta-tu-propiedad.html"},
+{"n":"Solicitud de Arrendamiento Gratis","c":"herr","f":"solicitud-arrendamiento.html","u":"https://unobrokers.com.mx/solicitud-arrendamiento.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/solicitud-arrendamiento.html"},
+{"n":"Terrenos en Venta en Guadalajara y Zapopan","c":"terrenos","f":"terrenos-venta-guadalajara.html","u":"https://unobrokers.com.mx/terrenos-venta-guadalajara.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/terrenos-venta-guadalajara.html"},
+{"n":"The Lighthouse Zapopan | Departamentos en Venta y Renta","c":"archivo","f":"the-lighthouse-zapopan.html","u":"https://unobrokers.com.mx/the-lighthouse-zapopan.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/the-lighthouse-zapopan.html"},
+{"n":"Vende o Renta tu Casa en Valle Real, Zapopan","c":"zonas","f":"valle-real-zapopan.html","u":"https://unobrokers.com.mx/valle-real-zapopan.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/valle-real-zapopan.html"},
+{"n":"Vender Casa en Guadalajara y Zapopan","c":"servicios","f":"vender-casa-guadalajara.html","u":"https://unobrokers.com.mx/vender-casa-guadalajara.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/vender-casa-guadalajara.html"},
+{"n":"Vender Terreno en Guadalajara y Zapopan — Avalúo Gratuito","c":"servicios","f":"vender-terreno-guadalajara.html","u":"https://unobrokers.com.mx/vender-terreno-guadalajara.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/vender-terreno-guadalajara.html"},
+{"n":"Vivaria 2360 · Página de alternativas (NARA y Lope de Vega)","c":"desarrollos","f":"vivaria-2360.html","u":"https://unobrokers.com.mx/vivaria-2360.html","g":"Preventas y otros desarrollos","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/vivaria-2360.html"},
+{"n":"Genera tu Link Personalizado — Herramienta para Asesores de Vivaria 2360","c":"archivo","f":"vivaria-mi-link.html","u":"https://unobrokers.com.mx/vivaria-mi-link.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/vivaria-mi-link.html"},
+{"n":"Vivaria 2360 — Landing Personalizada por Asesor (recibe ?nombre= y ?tel=)","c":"archivo","f":"vivaria-asesor.html","u":"https://unobrokers.com.mx/vivaria-asesor.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/vivaria-asesor.html"},
+{"n":"Cotizador Vivaria 2360 — 150 unidades, 4 planes de pago, protegido con clave","c":"archivo","f":"cotizador-vivaria.html","u":"https://unobrokers.com.mx/cotizador-vivaria.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/cotizador-vivaria.html"},
+{"n":"Solicitud de Arrendamiento — repo aparte, con FAQ y captación","c":"herr","f":"solicitud-arrendamiento.html (independiente)","u":"https://rgarcia784-alt.github.io/rentaguadalajara/solicitud-arrendamiento.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/rentaguadalajara/main/solicitud-arrendamiento.html"},
+{"n":"The Lighthouse Zapopan — repo aparte, con fotos, FAQ y captación","c":"desarrollos","f":"the-lighthouse-zapopan (independiente)","u":"https://rgarcia784-alt.github.io/lighthouse-zapopan/","g":"The Lighthouse","dl":"https://raw.githubusercontent.com/rgarcia784-alt/lighthouse-zapopan/main/index.html"},
+{"n":"5 errores comunes al rentar — blog migrado a Netlify, con captación","c":"archivo","f":"blog-errores-renta-zapopan (Netlify)","u":"https://blog-errores-renta-zapopan.netlify.app/"},
+{"n":"Cómo comprar o vender sin caer en fraude — repo independiente, con captación","c":"guias","f":"index.html","u":"https://rgarcia784-alt.github.io/blog-fraudes-compraventa/","dl":"https://raw.githubusercontent.com/rgarcia784-alt/blog-fraudes-compraventa/main/index.html"},
+{"n":"Proceso de Desarrollo Inmobiliario en Jalisco — Vertical, Fraccionamiento y Lotificación","c":"archivo","f":"proceso-desarrollo-inmobiliario-jalisco (Netlify)","u":"https://proceso-desarrollo-jalisco.netlify.app/"},
+{"n":"Renta o Vende tu Local Comercial (Locales Comerciales GDL)","c":"locales","f":"index.html","u":"https://rgarcia784-alt.github.io/locales-comerciales-gdl/","dl":"https://raw.githubusercontent.com/rgarcia784-alt/locales-comerciales-gdl/main/index.html"},
+{"n":"Plaza Norte (Plaza Alva) · Locales en renta","c":"locales","f":"plaza-norte-locales-en-renta-capital-norte-zapopan.html","u":"https://unobrokers.com.mx/plaza-norte-locales-en-renta-capital-norte-zapopan.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/plaza-norte-locales-en-renta-capital-norte-zapopan.html"},
+{"n":"Bolsa Inmobiliaria — Buscador de Propiedades entre Asesores","c":"asesores","f":"propiedades-en-venta-renta-guadalajara-zapopan.html","u":"https://rgarcia784-alt.github.io/bolsa-inmobiliaria-gdl/propiedades-en-venta-renta-guadalajara-zapopan.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/bolsa-inmobiliaria-gdl/main/propiedades-en-venta-renta-guadalajara-zapopan.html"},
+{"n":"Bolsa Inmobiliaria — Publica tu Propiedad (Brokers)","c":"asesores","f":"bolsainmobiliaria-publica.html","u":"https://rgarcia784-alt.github.io/bolsa-inmobiliaria-gdl/bolsainmobiliaria-publica.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/bolsa-inmobiliaria-gdl/main/bolsainmobiliaria-publica.html"},
+{"n":"Liz Cárdenas — Century 21 Continental, Guadalajara","c":"otros","f":"index.html","u":"https://rgarcia784-alt.github.io/century21-liz-cardenas/","dl":"https://raw.githubusercontent.com/rgarcia784-alt/century21-liz-cardenas/main/index.html"},
+{"n":"Sheló NABEL Guadalajara — Distribuidor / Empresario","c":"otros","f":"index.html","u":"https://rgarcia784-alt.github.io/shelo-nabel-gdl/","dl":"https://raw.githubusercontent.com/rgarcia784-alt/shelo-nabel-gdl/main/index.html"},
+{"n":"Investigación de Inquilinos Zapopan — Buró de Crédito y antecedentes","c":"servicios","f":"investigacion-inquilinos-zapopan.html","u":"https://rgarcia784-alt.github.io/investigacion-inquilinos-zapopan/","dl":"https://raw.githubusercontent.com/rgarcia784-alt/investigacion-inquilinos-zapopan/main/index.html"},
+{"n":"Renta tu Casa o Departamento en Zapopan sin Complicaciones","c":"servicios","f":"renta-propiedades-zapopan.html","u":"https://rgarcia784-alt.github.io/renta-propiedades-zapopan/","dl":"https://raw.githubusercontent.com/rgarcia784-alt/renta-propiedades-zapopan/main/index.html"},
+{"n":"NARA Américas — Espacio de Herramientas (Cotizador, Portal, Tarjeta)","c":"desarrollos","f":"index.html","u":"https://rgarcia784-alt.github.io/nara-americas-tools/","g":"NARA Américas","dl":"https://raw.githubusercontent.com/rgarcia784-alt/nara-americas-tools/main/index.html"},
+{"n":"NARA Américas — Cotizador de Unidades","c":"desarrollos","f":"cotizador-nara-americas.html","u":"https://rgarcia784-alt.github.io/nara-americas-tools/cotizador-nara-americas.html","g":"NARA Américas","dl":"https://raw.githubusercontent.com/rgarcia784-alt/nara-americas-tools/main/cotizador-nara-americas.html"},
+{"n":"NARA Américas — Portal de Asesores","c":"desarrollos","f":"portal-nara-americas.html","u":"https://rgarcia784-alt.github.io/nara-americas-tools/portal-nara-americas.html","g":"NARA Américas","dl":"https://raw.githubusercontent.com/rgarcia784-alt/nara-americas-tools/main/portal-nara-americas.html"},
+{"n":"NARA Américas · Página principal","c":"desarrollos","f":"nara-americas.html","u":"https://unobrokers.com.mx/nara-americas.html","g":"NARA Américas","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/nara-americas.html"},
+{"n":"NARA Américas — Tarjeta Digital de Asesor","c":"desarrollos","f":"tarjeta-nara-americas.html","u":"https://rgarcia784-alt.github.io/nara-americas-tools/tarjeta-nara-americas.html","g":"NARA Américas","dl":"https://raw.githubusercontent.com/rgarcia784-alt/nara-americas-tools/main/tarjeta-nara-americas.html"},
+{"n":"Tarjeta de presentación digital (no existe)","c":"archivo","f":"tarjeta-uno-brokers.html","u":"https://unobrokers.com.mx/tarjeta-uno-brokers.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/tarjeta-uno-brokers.html"},
+{"n":"NARA Américas — Lista de Precios (34 unidades, recámaras, baños y plan de pagos)","c":"desarrollos","f":"NARA_Americas_Lista_de_Precios.pdf","u":"https://rgarcia784-alt.github.io/nara-americas-tools/NARA_Americas_Lista_de_Precios.pdf","g":"NARA Américas"},
+{"n":"NARA Américas — Brochure comercial","c":"desarrollos","f":"NARA_Americas_Brochure.pdf","u":"https://rgarcia784-alt.github.io/nara-americas-tools/NARA_Americas_Brochure.pdf","g":"NARA Américas"},
+{"n":"Arq. Eduardo Espinosa Heredia — Dirección de Obra y Diseño Arquitectónico","c":"otros","f":"index.html","u":"https://arq-eduardo-espinosa.netlify.app/"},
+{"n":"CRM UNO Brokers — Requerimientos, Arrendatarios, Prospectos, Compradores y Calendario","c":"asesores","f":"CRM interno","u":"https://rafa-crm-unobrokers.web.app/"},
+{"n":"Asesor Virtual con IA — responde preguntas de clientes sobre servicios y desarrollos, y los pasa a WhatsApp","c":"herr","f":"asesor-virtual.html","u":"https://unobrokers.com.mx/asesor-virtual.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/asesor-virtual.html"},
+{"n":"Calculadora de Ajuste de Renta por INPC 2026","c":"herr","f":"calculadora-ajuste-renta-inpc.html","u":"https://unobrokers.com.mx/calculadora-ajuste-renta-inpc.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/calculadora-ajuste-renta-inpc.html"},
+{"n":"Inmobiliaria en Belenes, Zapopan","c":"zonas","f":"bienes-raices-belenes-zapopan.html","u":"https://unobrokers.com.mx/bienes-raices-belenes-zapopan.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/bienes-raices-belenes-zapopan.html"},
+{"n":"Vende o Renta tu Casa en Santa Margarita, Zapopan","c":"zonas","f":"santa-margarita-zapopan.html","u":"https://unobrokers.com.mx/santa-margarita-zapopan.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/santa-margarita-zapopan.html"},
+{"n":"Vende o Renta tu Casa en Ladrón de Guevara, Guadalajara","c":"zonas","f":"ladron-de-guevara-guadalajara.html","u":"https://unobrokers.com.mx/ladron-de-guevara-guadalajara.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/ladron-de-guevara-guadalajara.html"},
+{"n":"Vende o Renta tu Casa en Jardines del Valle, Zapopan","c":"zonas","f":"jardines-del-valle-zapopan.html","u":"https://unobrokers.com.mx/jardines-del-valle-zapopan.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/jardines-del-valle-zapopan.html"},
+{"n":"Vende o Renta tu Casa en Lomas de Zapopan","c":"zonas","f":"lomas-de-zapopan.html","u":"https://unobrokers.com.mx/lomas-de-zapopan.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/lomas-de-zapopan.html"},
+{"n":"Vende o Renta tu Casa en Ciudad Granja, Zapopan","c":"zonas","f":"ciudad-granja-zapopan.html","u":"https://unobrokers.com.mx/ciudad-granja-zapopan.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/ciudad-granja-zapopan.html"},
+{"n":"Vende o Renta tu Casa en Colonia Americana, Guadalajara","c":"zonas","f":"colonia-americana-guadalajara.html","u":"https://unobrokers.com.mx/colonia-americana-guadalajara.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/colonia-americana-guadalajara.html"},
+{"n":"Vende o Renta tu Casa en Solares Residencial, Zapopan","c":"zonas","f":"solares-residencial-zapopan.html","u":"https://unobrokers.com.mx/solares-residencial-zapopan.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/solares-residencial-zapopan.html"},
+{"n":"Investigar Inquilinos en Zapopan y Guadalajara: Guía para Rentar Seguro","c":"guias","f":"blog-investigar-inquilinos-zapopan.html","u":"https://unobrokers.com.mx/blog-investigar-inquilinos-zapopan.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/blog-investigar-inquilinos-zapopan.html"},
+{"n":"Vende o Renta tu Casa en Providencia, Guadalajara","c":"archivo","f":"providencia-guadalajara.html","u":"https://unobrokers.com.mx/providencia-guadalajara.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/providencia-guadalajara.html"},
+{"n":"Loft amueblado en renta cerca de la UAG, Zapopan | $16,500 MXN [REF UAP8679965]","c":"renta","f":"renta/loft-amueblado-renta-cerca-uag-zapopan.html","u":"https://unobrokers.com.mx/renta/loft-amueblado-renta-cerca-uag-zapopan.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/renta/loft-amueblado-renta-cerca-uag-zapopan.html"},
+{"n":"Departamento en Renta 2 Recámaras, Sant Uriel, Chapalita | $26,000 MXN [REF EB-UD5791]","c":"renta","f":"depto-renta-sant-uriel-chapalita.html","u":"https://unobrokers.com.mx/depto-renta-sant-uriel-chapalita.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/depto-renta-sant-uriel-chapalita.html"},
+{"n":"Oficina con 4 Privados en Renta, Country Club | $24,000 MXN c/u [REF UOF9314399]","c":"locales","f":"oficinas-renta-country-club-guadalajara.html","u":"https://unobrokers.com.mx/oficinas-renta-country-club-guadalajara.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/oficinas-renta-country-club-guadalajara.html"},
+{"n":"Penthouse en Renta 3 Recámaras, The Landmark Reserve | $218,000 MXN [REF UAP8649929]","c":"renta","f":"penthouse-renta-landmark-reserve-puerta-de-hierro.html","u":"https://unobrokers.com.mx/penthouse-renta-landmark-reserve-puerta-de-hierro.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/penthouse-renta-landmark-reserve-puerta-de-hierro.html"},
+{"n":"Terreno Industrial en Renta 5,000 m², Toluquilla | $145,000 MXN [REF ULA8043267]","c":"locales","f":"terreno-industrial-renta-toluquilla-tlaquepaque.html","u":"https://unobrokers.com.mx/terreno-industrial-renta-toluquilla-tlaquepaque.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/terreno-industrial-renta-toluquilla-tlaquepaque.html"},
+{"n":"Bodega en renta en El Salto 2,402 m², 11 m de altura | Burg Park","c":"locales","f":"bodega-renta-burg-park-el-salto.html","u":"https://unobrokers.com.mx/bodega-renta-burg-park-el-salto.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/bodega-renta-burg-park-el-salto.html"},
+{"n":"Terreno en Renta 4,500 m², El Bajío, Zapopan | $110,000 MXN [REF ULA7948834]","c":"terrenos","f":"terreno-renta-el-bajio-zapopan.html","u":"https://unobrokers.com.mx/terreno-renta-el-bajio-zapopan.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/terreno-renta-el-bajio-zapopan.html"},
+{"n":"Estudio Amueblado en Renta, The Lighthouse, Puerta del Valle | $16,800 MXN [REF UAP8424914]","c":"renta","f":"estudio-renta-the-lighthouse-puerta-del-valle.html","u":"https://unobrokers.com.mx/estudio-renta-the-lighthouse-puerta-del-valle.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/estudio-renta-the-lighthouse-puerta-del-valle.html"},
+{"n":"Casa en Venta 4 Recámaras, Condominio Murcia, Puerta de Hierro | $24,875,000 MXN [REF EB-TN7192]","c":"venta","f":"casa-venta-condominio-murcia-puerta-de-hierro.html","u":"https://unobrokers.com.mx/casa-venta-condominio-murcia-puerta-de-hierro.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/casa-venta-condominio-murcia-puerta-de-hierro.html"},
+{"n":"Lote Comercial en Venta o Renta, Carretera El Salto | 2,876 m²","c":"locales","f":"lote-comercial-carretera-el-salto.html","u":"https://unobrokers.com.mx/lote-comercial-carretera-el-salto.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/lote-comercial-carretera-el-salto.html"},
+{"n":"Departamento de Lujo en Venta, LandMark, Puerta de Hierro | $18,425,000 MXN [REF UAP7465937]","c":"venta","f":"departamento-lujo-venta-landmark-puerta-de-hierro.html","u":"https://unobrokers.com.mx/departamento-lujo-venta-landmark-puerta-de-hierro.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/departamento-lujo-venta-landmark-puerta-de-hierro.html"},
+{"n":"Departamento en Venta 1 Recámara, Torre Sant Uriel, Chapalita | $3,900,000 MXN [REF UAP9481810]","c":"venta","f":"departamento-venta-sant-uriel-chapalita.html","u":"https://unobrokers.com.mx/departamento-venta-sant-uriel-chapalita.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/departamento-venta-sant-uriel-chapalita.html"},
+{"n":"Departamento de Lujo en Venta, Landmark Reserve Andares, Piso 25 | $26,280,280 MXN [REF UAP7764270]","c":"venta","f":"departamento-lujo-venta-landmark-reserve-andares.html","u":"https://unobrokers.com.mx/departamento-lujo-venta-landmark-reserve-andares.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/departamento-lujo-venta-landmark-reserve-andares.html"},
+{"n":"Departamento en Venta 2 Recámaras, Jardín de San Ignacio | $4,100,000 MXN [REF UAP9480344]","c":"venta","f":"departamento-venta-jardin-san-ignacio-zapopan.html","u":"https://unobrokers.com.mx/departamento-venta-jardin-san-ignacio-zapopan.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/departamento-venta-jardin-san-ignacio-zapopan.html"},
+{"n":"Terreno en Venta 190 m², Bosques Vallarta, Zona Real | $3,420,000 MXN [REF ULA7767297]","c":"archivo","f":"terreno-venta-bosques-vallarta-zapopan.html","u":"https://unobrokers.com.mx/terreno-venta-bosques-vallarta-zapopan.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/terreno-venta-bosques-vallarta-zapopan.html"},
+{"n":"Terreno en Promoción 531.76 m², Los Sueños Categoría Diamante | $9,172,860 MXN [REF ULA8586909]","c":"desarrollos","f":"terreno-promocion-los-suenos-diamante-zapopan.html","u":"https://unobrokers.com.mx/terreno-promocion-los-suenos-diamante-zapopan.html","g":"Los Sueños Residencial","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/terreno-promocion-los-suenos-diamante-zapopan.html"},
+{"n":"Preventas en Guadalajara y Zapopan","c":"desarrollos","f":"preventas-guadalajara-zapopan.html","u":"https://unobrokers.com.mx/preventas-guadalajara-zapopan.html","g":"Preventas y otros desarrollos","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/preventas-guadalajara-zapopan.html"},
+{"n":"Registro de Clientes — herramienta para asesores (cuenta propia, bloqueo de duplicados: un cliente, un asesor, seguimientos)","c":"asesores","f":"registro/index.html","u":"https://unobrokers.com.mx/registro/","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/registro/index.html"},
+{"n":"Reportes de Registro de Clientes — por asesor, con descarga a Excel (solo administrador)","c":"asesores","f":"registro/reportes.html","u":"https://unobrokers.com.mx/registro/reportes.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/registro/reportes.html"},
+{"n":"Aliados UNO Brokers — Comisión compartida para asesores e inmobiliarias (VIVARIA 2360, NARA Américas, Los Sueños, Parque Nubax)","c":"asesores","f":"aliados-uno-brokers.html","u":"https://unobrokers.com.mx/aliados-uno-brokers.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/aliados-uno-brokers.html"},
+{"n":"Departamento en renta, Coordenada Central 703, Zapopan (1 rec. + estudio) | $16,000 MXN con mantenimiento","c":"renta","f":"renta/departamento-coordenada-central-zapopan.html","u":"https://unobrokers.com.mx/renta/departamento-coordenada-central-zapopan.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/renta/departamento-coordenada-central-zapopan.html"},
+{"n":"Casa en renta en Vallarta Universidad, Zapopan (Ricardo Güiraldes 5584) | $20,000 MXN [REF UHO12841909]","c":"renta","f":"renta/casa-en-renta-vallarta-universidad-zapopan.html","u":"https://unobrokers.com.mx/renta/casa-en-renta-vallarta-universidad-zapopan.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/renta/casa-en-renta-vallarta-universidad-zapopan.html"},
+{"n":"Casa en venta en Vallarta Universidad, Zapopan (Ricardo Güiraldes 5584) | $7,850,000 MXN [REF UHO12841909]","c":"archivo","f":"venta/casa-en-venta-vallarta-universidad-zapopan.html","u":"https://unobrokers.com.mx/venta/casa-en-venta-vallarta-universidad-zapopan.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/venta/casa-en-venta-vallarta-universidad-zapopan.html"},
+{"n":"Casa en venta en Rancho Contento, Zapopan (una planta, 910 m² terreno) | $22,900,000 MXN","c":"venta","f":"venta/casa-en-venta-rancho-contento-zapopan.html","u":"https://unobrokers.com.mx/venta/casa-en-venta-rancho-contento-zapopan.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/venta/casa-en-venta-rancho-contento-zapopan.html"},
+{"n":"Casa en venta en Jardines del Bosque, Guadalajara (Horizonte 1155, para remodelar o terreno, 360 m²) | $10,900,000 MXN negociable [REF JB-HORIZONTE]","c":"venta","f":"venta/casa-en-venta-jardines-del-bosque-guadalajara.html","u":"https://unobrokers.com.mx/venta/casa-en-venta-jardines-del-bosque-guadalajara.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/venta/casa-en-venta-jardines-del-bosque-guadalajara.html"},
+{"n":"Agatha · Capital Norte (departamentos en venta)","c":"desarrollos","f":"departamentos-en-venta-zapopan-capital-norte.html","u":"https://unobrokers.com.mx/departamentos-en-venta-zapopan-capital-norte.html","g":"Preventas y otros desarrollos","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/departamentos-en-venta-zapopan-capital-norte.html"},
+{"n":"Las Tecas Distrito Vivo · Terrenos cerca de Puerto Vallarta","c":"desarrollos","f":"terrenos-venta-puerto-vallarta-nuevo-vallarta-las-tecas.html","u":"https://unobrokers.com.mx/terrenos-venta-puerto-vallarta-nuevo-vallarta-las-tecas.html","g":"Preventas y otros desarrollos","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/terrenos-venta-puerto-vallarta-nuevo-vallarta-las-tecas.html"},
+{"n":"Departamento en renta en La Cité, Santa Fe CDMX | $16,500 MXN [REF UAP11814001]","c":"renta","f":"departamento-renta-la-cite-santa-fe-cdmx.html","u":"https://unobrokers.com.mx/departamento-renta-la-cite-santa-fe-cdmx.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/departamento-renta-la-cite-santa-fe-cdmx.html"},
+{"n":"Ficha NARA Américas | Departamentos y oficinas en preventa, Zapopan","c":"desarrollos","f":"ficha-nara-americas.html","u":"https://unobrokers.com.mx/ficha-nara-americas.html","g":"NARA Américas","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/ficha-nara-americas.html"},
+{"n":"Ficha VIVARIA 2360 | Departamentos en preventa, San Antonio, Guadalajara","c":"archivo","f":"ficha-vivaria-2360.html","u":"https://unobrokers.com.mx/ficha-vivaria-2360.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/ficha-vivaria-2360.html"},
+{"n":"Casa de lujo en venta en Zapopan – Los Sueños Residencial | Zona","c":"desarrollos","f":"casa-de-lujo-en-venta-en-zapopan-los-suenos-residencial-zona-bajio.html","u":"https://unobrokers.com.mx/casa-de-lujo-en-venta-en-zapopan-los-suenos-residencial-zona-bajio.html","g":"Los Sueños Residencial","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/casa-de-lujo-en-venta-en-zapopan-los-suenos-residencial-zona-bajio.html"},
+{"n":"Casa en Venta en Colonia Lafayette Guadalajara | Ideal Oficinas y","c":"venta","f":"casa-en-venta-en-colonia-lafayette-guadalajara-ideal-oficinas-y-comerc.html","u":"https://unobrokers.com.mx/casa-en-venta-en-colonia-lafayette-guadalajara-ideal-oficinas-y-comerc.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/casa-en-venta-en-colonia-lafayette-guadalajara-ideal-oficinas-y-comerc.html"},
+{"n":"Casa en Venta en Las Cañadas, Zapopan | Coto La Noria","c":"venta","f":"casa-en-venta-en-las-canadas-zapopan-coto-la-noria.html","u":"https://unobrokers.com.mx/casa-en-venta-en-las-canadas-zapopan-coto-la-noria.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/casa-en-venta-en-las-canadas-zapopan-coto-la-noria.html"},
+{"n":"Casa en venta en Puerta de Hierro, Zapopan – Coto Murcia | 4 recá","c":"venta","f":"casa-en-venta-en-puerta-de-hierro-zapopan-coto-murcia-4-recamaras.html","u":"https://unobrokers.com.mx/casa-en-venta-en-puerta-de-hierro-zapopan-coto-murcia-4-recamaras.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/casa-en-venta-en-puerta-de-hierro-zapopan-coto-murcia-4-recamaras.html"},
+{"n":"Casa Nueva en Venta cerca de Valdepeñas en Zapopan | Coto con Alb","c":"venta","f":"casa-nueva-en-venta-cerca-de-valdepenas-en-zapopan-coto-con-alberca-y-.html","u":"https://unobrokers.com.mx/casa-nueva-en-venta-cerca-de-valdepenas-en-zapopan-coto-con-alberca-y-.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/casa-nueva-en-venta-cerca-de-valdepenas-en-zapopan-coto-con-alberca-y-.html"},
+{"n":"Vende o Renta tu Casa en Colinas de San Javier, Zapopan","c":"zonas","f":"colinas-de-san-javier-zapopan.html","u":"https://unobrokers.com.mx/colinas-de-san-javier-zapopan.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/colinas-de-san-javier-zapopan.html"},
+{"n":"Departamento en venta en Lighthouse Zapopan | Piso 19 Lock-Off","c":"venta","f":"departamento-en-venta-en-lighthouse-zapopan-piso-19-lock-off.html","u":"https://unobrokers.com.mx/departamento-en-venta-en-lighthouse-zapopan-piso-19-lock-off.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/departamento-en-venta-en-lighthouse-zapopan-piso-19-lock-off.html"},
+{"n":"Departamento en venta inversión The Lighthouse Puerta del Valle Z","c":"venta","f":"departamento-en-venta-inversion-the-lighthouse-puerta-del-valle-zapopa.html","u":"https://unobrokers.com.mx/departamento-en-venta-inversion-the-lighthouse-puerta-del-valle-zapopa.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/departamento-en-venta-inversion-the-lighthouse-puerta-del-valle-zapopa.html"},
+{"n":"Departamentos en venta en Zapopan | DÚO 24 Desarrollo","c":"desarrollos","f":"departamentos-en-venta-en-zapopan-duo-24-desarrollo.html","u":"https://unobrokers.com.mx/departamentos-en-venta-en-zapopan-duo-24-desarrollo.html","g":"Preventas y otros desarrollos","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/departamentos-en-venta-en-zapopan-duo-24-desarrollo.html"},
+{"n":"Departamentos en Venta Torre Bohema Zapopan – Entrega Inmediata","c":"desarrollos","f":"departamentos-en-venta-torre-bohema-zapopan-entrega-inmediata.html","u":"https://unobrokers.com.mx/departamentos-en-venta-torre-bohema-zapopan-entrega-inmediata.html","g":"Preventas y otros desarrollos","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/departamentos-en-venta-torre-bohema-zapopan-entrega-inmediata.html"},
+{"n":"Departamentos en venta Zona Real, junto a Palma Real, con terraza","c":"venta","f":"departamentos-en-venta-zona-real-junto-a-palma-real-con-terraza-y-elev.html","u":"https://unobrokers.com.mx/departamentos-en-venta-zona-real-junto-a-palma-real-con-terraza-y-elev.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/departamentos-en-venta-zona-real-junto-a-palma-real-con-terraza-y-elev.html"},
+{"n":"Departamentos nuevos cerca de Valle Real, Solares y Palma Real","c":"venta","f":"departamentos-nuevos-cerca-de-valle-real-solares-y-palma-real.html","u":"https://unobrokers.com.mx/departamentos-nuevos-cerca-de-valle-real-solares-y-palma-real.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/departamentos-nuevos-cerca-de-valle-real-solares-y-palma-real.html"},
+{"n":"Local Comercial en Preventa Guadalajara | Altare Av. México","c":"locales","f":"local-comercial-en-preventa-guadalajara-altare-av-mexico.html","u":"https://unobrokers.com.mx/local-comercial-en-preventa-guadalajara-altare-av-mexico.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/local-comercial-en-preventa-guadalajara-altare-av-mexico.html"},
+{"n":"Local Comercial en Preventa sobre Av. Américas, Zapopan | 291 m²","c":"locales","f":"local-comercial-en-preventa-sobre-av-americas-zapopan-291-m2.html","u":"https://unobrokers.com.mx/local-comercial-en-preventa-sobre-av-americas-zapopan-291-m2.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/local-comercial-en-preventa-sobre-av-americas-zapopan-291-m2.html"},
+{"n":"Local Plaza Norte $13,860/mes (Ref 4857) | Zapopan","c":"locales","f":"locales-comerciales-en-renta-plaza-norte-capital-norte-zapopan-ulo8424857.html","u":"https://unobrokers.com.mx/locales-comerciales-en-renta-plaza-norte-capital-norte-zapopan-ulo8424857.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/locales-comerciales-en-renta-plaza-norte-capital-norte-zapopan-ulo8424857.html"},
+{"n":"Local Plaza Norte $13,860/mes (Ref 4875) | Zapopan","c":"locales","f":"locales-comerciales-en-renta-plaza-norte-capital-norte-zapopan-ulo8424875.html","u":"https://unobrokers.com.mx/locales-comerciales-en-renta-plaza-norte-capital-norte-zapopan-ulo8424875.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/locales-comerciales-en-renta-plaza-norte-capital-norte-zapopan-ulo8424875.html"},
+{"n":"Local Plaza Norte $15,246/mes | Zapopan","c":"locales","f":"locales-comerciales-en-renta-plaza-norte-capital-norte-zapopan.html","u":"https://unobrokers.com.mx/locales-comerciales-en-renta-plaza-norte-capital-norte-zapopan.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/locales-comerciales-en-renta-plaza-norte-capital-norte-zapopan.html"},
+{"n":"Loft amueblado en renta – THE LIGHTHOUSE, Zapopan","c":"renta","f":"loft-amueblado-en-renta-the-lighthouse-zapopan.html","u":"https://unobrokers.com.mx/loft-amueblado-en-renta-the-lighthouse-zapopan.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/loft-amueblado-en-renta-the-lighthouse-zapopan.html"},
+{"n":"Loft en Renta – 36 m² en The Lighthouse, Zapopan","c":"renta","f":"loft-en-renta-36-m2-en-the-lighthouse-zapopan.html","u":"https://unobrokers.com.mx/loft-en-renta-36-m2-en-the-lighthouse-zapopan.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/loft-en-renta-36-m2-en-the-lighthouse-zapopan.html"},
+{"n":"Lope de Vega 182 · Suites y lofts en preventa","c":"desarrollos","f":"lope-de-vega-182.html","u":"https://unobrokers.com.mx/lope-de-vega-182.html","g":"Lope de Vega 182","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/lope-de-vega-182.html"},
+{"n":"Lotes Industriales en Venta · Parque Nubax · Corredor El Salto, J","c":"archivo","f":"lotes-industriales-en-venta-parque-nubax-corredor-el-salto-jalisco.html","u":"https://unobrokers.com.mx/lotes-industriales-en-venta-parque-nubax-corredor-el-salto-jalisco.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/lotes-industriales-en-venta-parque-nubax-corredor-el-salto-jalisco.html"},
+{"n":"Oficinas en Preventa NARA Américas, Corredor Américas Zapopan","c":"desarrollos","f":"oficinas-en-preventa-nara-americas-corredor-americas-zapopan.html","u":"https://unobrokers.com.mx/oficinas-en-preventa-nara-americas-corredor-americas-zapopan.html","g":"NARA Américas","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/oficinas-en-preventa-nara-americas-corredor-americas-zapopan.html"},
+{"n":"Penthouse de Lujo en Venta, The Landmark, Puerta de Hierro","c":"venta","f":"penthouse-the-landmark-puerta-de-hierro.html","u":"https://unobrokers.com.mx/penthouse-the-landmark-puerta-de-hierro.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/penthouse-the-landmark-puerta-de-hierro.html"},
+{"n":"Residencia en venta en Puerta de Hierro Zapopan | Coto Murcia","c":"venta","f":"residencia-en-venta-en-puerta-de-hierro-zapopan-coto-murcia.html","u":"https://unobrokers.com.mx/residencia-en-venta-en-puerta-de-hierro-zapopan-coto-murcia.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/residencia-en-venta-en-puerta-de-hierro-zapopan-coto-murcia.html"},
+{"n":"Terreno comercial en venta en Av. Vallarta, Zapopan","c":"locales","f":"terreno-comercial-en-venta-en-av-vallarta-zapopan.html","u":"https://unobrokers.com.mx/terreno-comercial-en-venta-en-av-vallarta-zapopan.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/terreno-comercial-en-venta-en-av-vallarta-zapopan.html"},
+{"n":"Terreno 522 m² en venta en Zapopan · Los Sueños Lote 38","c":"desarrollos","f":"terreno-diamante-venta-zapopan-522-m2-los-suenos-lote-38.html","u":"https://unobrokers.com.mx/terreno-diamante-venta-zapopan-522-m2-los-suenos-lote-38.html","g":"Los Sueños Residencial","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/terreno-diamante-venta-zapopan-522-m2-los-suenos-lote-38.html"},
+{"n":"Terreno en Renta Tepic – Zona Lago David | 552 m² | $35,000/mes","c":"terrenos","f":"terreno-en-renta-tepic-zona-lago-david-552-m2-35-000-mes.html","u":"https://unobrokers.com.mx/terreno-en-renta-tepic-zona-lago-david-552-m2-35-000-mes.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/terreno-en-renta-tepic-zona-lago-david-552-m2-35-000-mes.html"},
+{"n":"Terreno en Venta 15,000 m² en Nextipac, Zapopan – Con Casa y Bode","c":"terrenos","f":"terreno-en-venta-15-000-m2-en-nextipac-zapopan-con-casa-y-bodega.html","u":"https://unobrokers.com.mx/terreno-en-venta-15-000-m2-en-nextipac-zapopan-con-casa-y-bodega.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/terreno-en-venta-15-000-m2-en-nextipac-zapopan-con-casa-y-bodega.html"},
+{"n":"Terreno 449 m² en venta en Zapopan · Los Sueños Lote 60","c":"desarrollos","f":"terreno-venta-zapopan-448-m2-los-suenos-lote-60.html","u":"https://unobrokers.com.mx/terreno-venta-zapopan-448-m2-los-suenos-lote-60.html","g":"Los Sueños Residencial","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/terreno-venta-zapopan-448-m2-los-suenos-lote-60.html"},
+{"n":"Terreno 464 m² en venta en Zapopan · Los Sueños Lote 82","c":"desarrollos","f":"terreno-venta-zapopan-463-m2-los-suenos-lote-82.html","u":"https://unobrokers.com.mx/terreno-venta-zapopan-463-m2-los-suenos-lote-82.html","g":"Los Sueños Residencial","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/terreno-venta-zapopan-463-m2-los-suenos-lote-82.html"},
+{"n":"Terreno 511 m² en venta en Zapopan · Los Sueños Lote 2","c":"desarrollos","f":"terreno-venta-zapopan-511-m2-los-suenos-lote-2.html","u":"https://unobrokers.com.mx/terreno-venta-zapopan-511-m2-los-suenos-lote-2.html","g":"Los Sueños Residencial","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/terreno-venta-zapopan-511-m2-los-suenos-lote-2.html"},
+{"n":"Terreno 572 m² en venta en Zapopan · Los Sueños Lote 48","c":"desarrollos","f":"terreno-venta-zapopan-572-m2-los-suenos-lote-48.html","u":"https://unobrokers.com.mx/terreno-venta-zapopan-572-m2-los-suenos-lote-48.html","g":"Los Sueños Residencial","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/terreno-venta-zapopan-572-m2-los-suenos-lote-48.html"},
+{"n":"Terreno 612 m² en venta en Zapopan · Los Sueños Lote 8","c":"desarrollos","f":"terreno-venta-zapopan-612-m2-los-suenos-lote-8.html","u":"https://unobrokers.com.mx/terreno-venta-zapopan-612-m2-los-suenos-lote-8.html","g":"Los Sueños Residencial","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/terreno-venta-zapopan-612-m2-los-suenos-lote-8.html"},
+{"n":"Aporta tu terreno para desarrollo vertical en Guadalajara","c":"servicios","f":"aportacion-terrenos-guadalajara-zapopan.html","u":"https://unobrokers.com.mx/aportacion-terrenos-guadalajara-zapopan.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/aportacion-terrenos-guadalajara-zapopan.html"},
+{"n":"Departamentos amueblados en renta en Guadalajara y Zapopan","c":"renta","f":"departamentos-amueblados-renta-guadalajara-zapopan.html","u":"https://unobrokers.com.mx/departamentos-amueblados-renta-guadalajara-zapopan.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/departamentos-amueblados-renta-guadalajara-zapopan.html"},
+{"n":"Departamentos en Renta en Guadalajara y Zapopan","c":"renta","f":"departamentos-en-renta-guadalajara-zapopan.html","u":"https://unobrokers.com.mx/departamentos-en-renta-guadalajara-zapopan.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/departamentos-en-renta-guadalajara-zapopan.html"},
+{"n":"¿Qué documentos necesito para vender mi casa en Jalisco? Lista 2026","c":"guias","f":"documentos-para-vender-casa-jalisco.html","u":"https://unobrokers.com.mx/documentos-para-vender-casa-jalisco.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/documentos-para-vender-casa-jalisco.html"},
+{"n":"Comprar terreno para construir tu casa en Zapopan — Guía 2026","c":"guias","f":"comprar-terreno-construir-casa-zapopan.html","u":"https://unobrokers.com.mx/comprar-terreno-construir-casa-zapopan.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/comprar-terreno-construir-casa-zapopan.html"},
+{"n":"Vender una casa heredada en Guadalajara y Zapopan — Guía 2026","c":"guias","f":"vender-casa-heredada-guadalajara-zapopan.html","u":"https://unobrokers.com.mx/vender-casa-heredada-guadalajara-zapopan.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/vender-casa-heredada-guadalajara-zapopan.html"},
+{"n":"Aviso de Privacidad — UNO Brokers","c":"servicios","f":"aviso-de-privacidad.html","u":"https://unobrokers.com.mx/aviso-de-privacidad.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/aviso-de-privacidad.html"},
+{"n":"Mudarse de CDMX a Zapopan: construye tu casa con jardín","c":"guias","f":"mudarse-de-cdmx-a-zapopan.html","u":"https://unobrokers.com.mx/mudarse-de-cdmx-a-zapopan.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/mudarse-de-cdmx-a-zapopan.html"},
+{"n":"Pool de Rentas y Fractional en Guadalajara desde $500,000","c":"servicios","f":"pool-de-rentas-fractional-guadalajara-zapopan.html","u":"https://unobrokers.com.mx/pool-de-rentas-fractional-guadalajara-zapopan.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/pool-de-rentas-fractional-guadalajara-zapopan.html"},
+{"n":"Renta Departamento sin Fiador en Guadalajara y Zapopan","c":"servicios","f":"renta-sin-fiador-guadalajara-zapopan.html","u":"https://unobrokers.com.mx/renta-sin-fiador-guadalajara-zapopan.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/renta-sin-fiador-guadalajara-zapopan.html"},
+{"n":"Transacción Notarial vs Justicia Alternativa en Jalisco","c":"guias","f":"transaccion-notarial-vs-justicia-alternativa-renta.html","u":"https://unobrokers.com.mx/transaccion-notarial-vs-justicia-alternativa-renta.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/transaccion-notarial-vs-justicia-alternativa-renta.html"},
+{"n":"Vender casa con adeudo Infonavit o hipoteca en Guadalajara","c":"guias","f":"vender-casa-con-adeudo-infonavit-hipoteca-guadalajara.html","u":"https://unobrokers.com.mx/vender-casa-con-adeudo-infonavit-hipoteca-guadalajara.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/vender-casa-con-adeudo-infonavit-hipoteca-guadalajara.html"},
+{"n":"Calculadora de crédito hipotecario 2026 — Compara 8 bancos en México (mensualidad, cuánto me prestan, liquidez, solicitud en línea)","c":"herr","f":"calculadora-credito-hipotecario.html","u":"https://unobrokers.com.mx/calculadora-credito-hipotecario.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/calculadora-credito-hipotecario.html"},
+{"n":"Crédito hipotecario en Guadalajara — Tasas octubre 2026 por banco","c":"guias","f":"credito-hipotecario-guadalajara-zapopan.html","u":"https://unobrokers.com.mx/credito-hipotecario-guadalajara-zapopan.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/credito-hipotecario-guadalajara-zapopan.html"},
+{"n":"BINVEST · Portafolio","c":"desarrollos","f":"binvest.html","u":"https://unobrokers.com.mx/binvest.html","g":"Preventas y otros desarrollos","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/binvest.html"},
+{"n":"Ficha Los Sueños Residencial | 6 terrenos de mejor precio, financiamiento directo o crédito","c":"desarrollos","f":"ficha-los-suenos-residencial.html","u":"https://unobrokers.com.mx/ficha-los-suenos-residencial.html","g":"Los Sueños Residencial","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/ficha-los-suenos-residencial.html"},
+{"n":"Inmobiliaria en San José Insurgentes, CDMX — Renta, venta y administración","c":"zonas","f":"inmobiliaria-san-jose-insurgentes-cdmx.html","u":"https://unobrokers.com.mx/inmobiliaria-san-jose-insurgentes-cdmx.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/inmobiliaria-san-jose-insurgentes-cdmx.html"},
+{"n":"Alerta Registral y Certificado de Libertad de Gravamen Jalisco (pago en línea)","c":"servicios","f":"alerta-registral-certificado-libertad-gravamen-jalisco.html","u":"https://unobrokers.com.mx/alerta-registral-certificado-libertad-gravamen-jalisco.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/alerta-registral-certificado-libertad-gravamen-jalisco.html"},
+{"n":"Reporte de valor de mercado para herencias, divorcios y copropiedad","c":"servicios","f":"reporte-valor-mercado-herencia-divorcio.html","u":"https://unobrokers.com.mx/reporte-valor-mercado-herencia-divorcio.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/reporte-valor-mercado-herencia-divorcio.html"},
+{"n":"COS y CUS en Jalisco: ¿Cuánto puedo construir en mi terreno? + Análisis de valor residual","c":"herr","f":"cos-cus-cuanto-puedo-construir-jalisco.html","u":"https://unobrokers.com.mx/cos-cus-cuanto-puedo-construir-jalisco.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/cos-cus-cuanto-puedo-construir-jalisco.html"},
+{"n":"Fideicomiso para inmuebles familiares en Jalisco: ventajas, costos y ley","c":"guias","f":"blog/fideicomiso-inmuebles-familiares.html","u":"https://unobrokers.com.mx/blog/fideicomiso-inmuebles-familiares.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/blog/fideicomiso-inmuebles-familiares.html"},
+{"n":"Precio por m² en Guadalajara y Zapopan por colonia, octubre 2026","c":"guias","f":"precio-metro-cuadrado-guadalajara-zapopan-2026.html","u":"https://unobrokers.com.mx/precio-metro-cuadrado-guadalajara-zapopan-2026.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/precio-metro-cuadrado-guadalajara-zapopan-2026.html"},
+{"n":"Glosario inmobiliario de Jalisco: 58 términos explicados","c":"guias","f":"glosario-inmobiliario-jalisco.html","u":"https://unobrokers.com.mx/glosario-inmobiliario-jalisco.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/glosario-inmobiliario-jalisco.html"},
+{"n":"Sobre UNO Brokers: inmobiliaria en Zapopan desde 1995","c":"servicios","f":"sobre-uno-brokers.html","u":"https://unobrokers.com.mx/sobre-uno-brokers.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/sobre-uno-brokers.html"},
+{"n":"llms.txt — índice del sitio para inteligencias artificiales","c":"asesores","f":"llms.txt","u":"https://unobrokers.com.mx/llms.txt","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/llms.txt"},
+{"n":"Herramienta privada: avisar a Bing (IndexNow)","c":"asesores","f":"indexnow-enviar.html","u":"https://unobrokers.com.mx/indexnow-enviar.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/indexnow-enviar.html"},
+{"n":"Contrato de renta en Guadalajara: cláusulas que te protegen","c":"guias","f":"blog/contrato-renta-clausulas-2026.html","u":"https://unobrokers.com.mx/blog/contrato-renta-clausulas-2026.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/blog/contrato-renta-clausulas-2026.html"},
+{"n":"Invertir en preventa en Guadalajara: qué revisar antes","c":"guias","f":"blog/invertir-en-preventa.html","u":"https://unobrokers.com.mx/blog/invertir-en-preventa.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/blog/invertir-en-preventa.html"},
+{"n":"ISR al vender tu casa en 2026: cuánto pagas y cómo exentarlo","c":"guias","f":"blog/isr-venta-propiedad-2026.html","u":"https://unobrokers.com.mx/blog/isr-venta-propiedad-2026.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/blog/isr-venta-propiedad-2026.html"},
+{"n":"Precio correcto para vender tu casa en Guadalajara y Zapopan","c":"guias","f":"blog/precio-correcto-vender-casa.html","u":"https://unobrokers.com.mx/blog/precio-correcto-vender-casa.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/blog/precio-correcto-vender-casa.html"},
+{"n":"Dónde comprar en Zapopan: comparación de zonas 2026","c":"guias","f":"blog/zonas-zapopan-comparacion.html","u":"https://unobrokers.com.mx/blog/zonas-zapopan-comparacion.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/blog/zonas-zapopan-comparacion.html"},
+{"n":"¿Qué pasa con tu dinero si la desarrolladora quiebra en una preventa?","c":"guias","f":"blog/desarrolladora-quiebra-preventa-que-pasa-con-tu-dinero.html","u":"https://unobrokers.com.mx/blog/desarrolladora-quiebra-preventa-que-pasa-con-tu-dinero.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/blog/desarrolladora-quiebra-preventa-que-pasa-con-tu-dinero.html"},
+{"n":"Ley de Rentas Justas CDMX: qué cambia para dueños e inquilinos en 2027","c":"guias","f":"blog/ley-rentas-justas-cdmx-2027-duenos-inquilinos.html","u":"https://unobrokers.com.mx/blog/ley-rentas-justas-cdmx-2027-duenos-inquilinos.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/blog/ley-rentas-justas-cdmx-2027-duenos-inquilinos.html"},
+{"n":"Predial 2027 Guadalajara y Zapopan: cuánto sube y descuentos","c":"guias","f":"blog/predial-2027-guadalajara-zapopan.html","u":"https://unobrokers.com.mx/blog/predial-2027-guadalajara-zapopan.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/blog/predial-2027-guadalajara-zapopan.html"},
+{"n":"Qué te piden en la notaría y el banco al vender tu casa (2027)","c":"guias","f":"blog/que-piden-notaria-banco-vender-casa-2027.html","u":"https://unobrokers.com.mx/blog/que-piden-notaria-banco-vender-casa-2027.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/blog/que-piden-notaria-banco-vender-casa-2027.html"},
+{"n":"Ratificación de firmas ante notario: qué es, costo e impuestos","c":"guias","f":"blog/ratificacion-de-firmas-notario-contrato.html","u":"https://unobrokers.com.mx/blog/ratificacion-de-firmas-notario-contrato.html","dl":"https://raw.githubusercontent.com/rgarcia784-alt/unobrokers-mx/main/blog/ratificacion-de-firmas-notario-contrato.html"},
+{"n":"Lote T-01 en Venta | 1,512 m² Frente a Carretera · Parque Nubax","c":"desarrollos","f":"lote-t01.html","u":"https://parquenubax.com.mx/lote-t01.html","g":"Parque Nubax","dl":"https://raw.githubusercontent.com/rgarcia784-alt/parque-nubax-industrial/main/lote-t01.html"},
+{"n":"Lote T-02 en Venta | 1,361 m² Bodega · Parque Nubax","c":"desarrollos","f":"lote-t02.html","u":"https://parquenubax.com.mx/lote-t02.html","g":"Parque Nubax","dl":"https://raw.githubusercontent.com/rgarcia784-alt/parque-nubax-industrial/main/lote-t02.html"},
+{"n":"Lote T-04 en Venta | 1,512 m² Bodega · Parque Nubax","c":"desarrollos","f":"lote-t04.html","u":"https://parquenubax.com.mx/lote-t04.html","g":"Parque Nubax","dl":"https://raw.githubusercontent.com/rgarcia784-alt/parque-nubax-industrial/main/lote-t04.html"},
+{"n":"Lote T-05 en Venta | 1,093 m² Bodega · Parque Nubax","c":"desarrollos","f":"lote-t05.html","u":"https://parquenubax.com.mx/lote-t05.html","g":"Parque Nubax","dl":"https://raw.githubusercontent.com/rgarcia784-alt/parque-nubax-industrial/main/lote-t05.html"},
+{"n":"Lote T-06 en Venta | 1,093 m² Bodega · Parque Nubax","c":"desarrollos","f":"lote-t06.html","u":"https://parquenubax.com.mx/lote-t06.html","g":"Parque Nubax","dl":"https://raw.githubusercontent.com/rgarcia784-alt/parque-nubax-industrial/main/lote-t06.html"},
+{"n":"Lote T-07 en Venta | 1,093 m² Bodega · Parque Nubax","c":"desarrollos","f":"lote-t07.html","u":"https://parquenubax.com.mx/lote-t07.html","g":"Parque Nubax","dl":"https://raw.githubusercontent.com/rgarcia784-alt/parque-nubax-industrial/main/lote-t07.html"},
+{"n":"Lote T-08 en Venta | 1,093 m² Bodega · Parque Nubax","c":"desarrollos","f":"lote-t08.html","u":"https://parquenubax.com.mx/lote-t08.html","g":"Parque Nubax","dl":"https://raw.githubusercontent.com/rgarcia784-alt/parque-nubax-industrial/main/lote-t08.html"},
+{"n":"Lote T-09 en Venta | 1,093 m² Bodega · Parque Nubax","c":"desarrollos","f":"lote-t09.html","u":"https://parquenubax.com.mx/lote-t09.html","g":"Parque Nubax","dl":"https://raw.githubusercontent.com/rgarcia784-alt/parque-nubax-industrial/main/lote-t09.html"},
+{"n":"Lote T-10 en Venta | 1,093 m² Bodega · Parque Nubax","c":"desarrollos","f":"lote-t10.html","u":"https://parquenubax.com.mx/lote-t10.html","g":"Parque Nubax","dl":"https://raw.githubusercontent.com/rgarcia784-alt/parque-nubax-industrial/main/lote-t10.html"},
+{"n":"Lote T-11 en Venta | 831 m² Comercial · Parque Nubax","c":"desarrollos","f":"lote-t11.html","u":"https://parquenubax.com.mx/lote-t11.html","g":"Parque Nubax","dl":"https://raw.githubusercontent.com/rgarcia784-alt/parque-nubax-industrial/main/lote-t11.html"},
+{"n":"Terrenos industriales en venta en El Salto desde 831 m² · Parque Nubax","c":"desarrollos","f":"lotes-disponibles.html","u":"https://parquenubax.com.mx/lotes-disponibles.html","g":"Parque Nubax","dl":"https://raw.githubusercontent.com/rgarcia784-alt/parque-nubax-industrial/main/lotes-disponibles.html"},
+{"n":"Parque Industrial cerca del Aeropuerto de Guadalajara · Parque Nubax","c":"desarrollos","f":"ubicacion-conectividad.html","u":"https://parquenubax.com.mx/ubicacion-conectividad.html","g":"Parque Nubax","dl":"https://raw.githubusercontent.com/rgarcia784-alt/parque-nubax-industrial/main/ubicacion-conectividad.html"}
 ];
-function seccionCompartir(it){ const c = COMPARTIR.find(x => x.u === it.u); return c ? c.sec : null; }
-function renderPanelCompartir(){
- const el = document.getElementById('panelCompartir'); if(!el) return;
- el.innerHTML = '<h2>⭐ Páginas para compartir</h2><p class="sub">Una por desarrollo o sección: es la que tiene toda la información. Las verás también resaltadas en verde en la lista.</p>' +
- COMPARTIR.map(c => `<div class="pc-row"><div><div class="pc-name">${c.sec}</div><div class="pc-url">${c.u}</div></div><div class="pc-btns"><a href="${c.u}" target="_blank">Abrir ↗</a><button class="pc-copy" data-url="${c.u}">Copiar link</button></div></div>`).join('');
- el.querySelectorAll('.pc-copy').forEach(b => b.addEventListener('click', () => navigator.clipboard.writeText(b.dataset.url).then(() => { const o=b.textContent; b.textContent='✓ Copiado'; setTimeout(()=>b.textContent=o,1500); })));
+const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\b(deptos?|depas?)\b/g,'departamento').replace(/[-_/.,·|]+/g,' ');
+const nomCat=c=>(CATS.find(x=>x[0]===c)||["",""])[1];
+items.forEach(o=>{o.s=norm([o.n,o.f,o.g||'',nomCat(o.c),(FAV.find(v=>v.u===o.u)||{}).sec||''].join(' '))+' '+o.f.toLowerCase()});
+const main=o=>FAV.some(v=>v.u===o.u);
+const ord=(a,b)=>main(b)-main(a)||a.n.localeCompare(b.n,'es',{numeric:true});
+let cat='';
+const btns=(u,n)=>'<div class="b"><a class="o" href="'+esc(u)+'" target="_blank" rel="noopener">Abrir</a><button data-u="'+esc(u)+'">Copiar liga</button><a class="w" href="https://wa.me/?text='+encodeURIComponent(u)+'" target="_blank" rel="noopener">WhatsApp</a></div>';
+const row=(o,k)=>'<div class="row"><a class="t" href="'+esc(o.u)+'" target="_blank" rel="noopener">'+esc(o.n)+'</a>'+(k?'<div class="k">'+nomCat(o.c)+(o.g?' · '+o.g:'')+'</div>':'')+(o.c==='archivo'?'':btns(o.u))+'<details><summary>Archivo</summary>'+esc(o.f)+'<br>'+esc(o.u)+(o.dl?'<br><a href="'+esc(o.dl)+'" target="_blank" rel="noopener">Ver código HTML</a>':'')+'</details></div>';
+function cuerpo(c){const l=items.filter(o=>o.c===c).sort(ord);
+ if(c!=='desarrollos')return l.map(o=>row(o)).join('');
+ return GRUPOS.map(g=>{const x=l.filter(o=>o.g===g);return x.length?'<h3>'+g+' ('+x.length+')</h3>'+x.map(o=>row(o)).join(''):''}).join('')}
+function pinta(){
+ const q=norm($('q').value).trim();$('x').style.display=q?'block':'none';
+ document.querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',b.dataset.c===cat));
+ if(q){const p=q.split(/\s+/);const l=items.filter(o=>(!cat||o.c===cat)&&p.every(w=>o.s.includes(w))).sort((a,b)=>(a.c==='archivo')-(b.c==='archivo')||ord(a,b));
+  $('m').innerHTML='<h2>'+l.length+(l.length===1?' resultado':' resultados')+'</h2><div class="flat">'+(l.length?l.map(o=>row(o,1)).join(''):'<div class="no">No encontré esa página. Prueba con una sola palabra'+(cat?' o toca "Todas"':'')+'.</div>')+'</div>';return}
+ if(cat){$('m').innerHTML='<h2>'+nomCat(cat)+'</h2><details class="cat" open><summary>'+items.filter(o=>o.c===cat).length+' páginas</summary>'+cuerpo(cat)+'</details>';return}
+ $('m').innerHTML='<h2>⭐ Principales para compartir</h2><div class="favs">'+FAV.map(v=>'<div class="fav"><b>'+esc(v.sec)+'</b>'+btns(v.u)+'</div>').join('')+'</div><h2>Todas, por categoría</h2>'+CATS.map(([c,n])=>'<details class="cat"><summary>'+n+' <i>('+items.filter(o=>o.c===c).length+')</i></summary>'+cuerpo(c)+'</details>').join('');
 }
-renderPanelCompartir();
-function render(list) {
-const cont = document.getElementById('lista');
-cont.innerHTML = '';
-if (list.length === 0) {
-cont.innerHTML = '<p style="text-align:center;color:#6b7280;">No se encontraron páginas con ese término.</p>';
-return;
-}
-const { destacados, resto, rotas } = ordenarConDestacadosArriba(list);
-const ordenada = [...destacados, ...resto, ...rotas];
-let separadorPuesto = false;
-let separadorRotasPuesto = false;
-const compartirVistos = new Set();
-ordenada.forEach((it, idx) => {
-if (!separadorPuesto && destacados.length > 0 && idx === destacados.length) {
-const sep = document.createElement('div');
-sep.style = 'margin:22px 0 14px;padding-top:14px;border-top:2px solid var(--border);font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--gray);font-weight:700;';
-sep.textContent = 'Resto de páginas (orden alfabético)';
-cont.appendChild(sep);
-separadorPuesto = true;
-}
-if (!separadorRotasPuesto && rotas.length > 0 && idx === destacados.length + resto.length) {
-const sep = document.createElement('div');
-sep.style = 'margin:26px 0 14px;padding-top:14px;border-top:2px solid #dc2626;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#dc2626;font-weight:700;';
-sep.textContent = '⚠️ Páginas rotas / no disponibles — requieren atención';
-cont.appendChild(sep);
-separadorRotasPuesto = true;
-}
-const div = document.createElement('div');
-div.className = 'item' + (it.broken ? ' broken' : '') + (esDesarrolloClave(it) ? ' destacado' : '');
-const secComp = (!it.broken && !compartirVistos.has(it.u)) ? seccionCompartir(it) : null;
-if (secComp) { compartirVistos.add(it.u); div.className += ' compartir'; }
-const compHtml = secComp ? `<span class="badge-compartir">⭐ COMPARTIR ESTA</span><span class="seccion-compartir">${secComp}</span><br>` : '';
-const tagHtml = it.tag ? `<span class="tag ${it.tag}">${it.tagLabel}</span>` : '';
-const statusHtml = it.status === 'ok' ? `<span class="status-ok">${it.statusText}</span>`
-: it.status === 'redirect' ? `<span class="status-redirect">${it.statusText}</span>`
-: it.status === 'broken' ? `<span class="status-broken">${it.statusText}</span>`
-: it.status === 'pending' ? `<span class="status-pending">${it.statusText}</span>` : '';
-const ubic = detectarUbicacion(it.u, it);
-const ubicHtml = `<span class="loc-tag ${ubic.cls}">📍 ${ubic.label}</span>`;
-const buttonsHtml = it.broken
-? `<span style="font-size:12px;color:#dc2626;font-weight:600;">Sin archivo disponible</span>`
-: `<a class="btn-open" href="${it.u}" target="_blank">Abrir ↗</a>
-<button class="btn-copy" data-url="${it.u}">Copiar link</button>
-${it.dl ? `<a class="btn-dl" href="${it.dl}" target="_blank" download>Descargar HTML</a>` : ''}`;
-div.innerHTML = `
-<div>
-<div class="fname">${compHtml}${it.f} ${tagHtml} ${statusHtml}</div>
-<div class="title">${it.t}</div>
-<div class="ubic-row">${ubicHtml} ${it.u ? `<span class="url-text">${it.u}</span>` : ''}</div>
-</div>
-<div class="buttons">${buttonsHtml}</div>`;
-cont.appendChild(div);
-});
-document.querySelectorAll('.btn-copy').forEach(btn => {
-btn.addEventListener('click', () => {
-navigator.clipboard.writeText(btn.dataset.url).then(() => {
-const orig = btn.textContent;
-btn.textContent = '✓ Copiado';
-btn.classList.add('copied');
-setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 1500);
-});
-});
-});
-}
-function esNoJalan(it) {
-if (it.broken) return true;
-if (it.tag === 'prueba' || it.tag === 'roto') return true;
-if (it.tagLabel && it.tagLabel.toUpperCase().includes('DUPLICADA')) return true;
-if (it.status === 'broken') return true;
-return false;
-}
-function filtrar() {
-const q = document.getElementById('buscador').value.toLowerCase();
-const ubicSel = document.getElementById('filtroUbic').value;
-const ocultar = document.getElementById('ocultarNoJalan').checked;
-let ocultas = 0;
-const filtered = items.filter(it => {
-const matchTexto = it.f.toLowerCase().includes(q) || it.t.toLowerCase().includes(q);
-if (!matchTexto) return false;
-if (ubicSel) {
-const ubic = detectarUbicacion(it.u, it);
-if (ubic.cls !== ubicSel) return false;
-}
-if (ocultar && esNoJalan(it)) { ocultas++; return false; }
-return true;
-});
-render(filtered);
-const contador = document.getElementById('contador');
-const base = `${filtered.length} de ${items.length} páginas`;
-contador.textContent = ocultas > 0 ? `${base} · ${ocultas} ocultas (pruebas/rotas/duplicadas)` : base;
-}
-filtrar();
+$('tot').textContent=items.filter(o=>o.c!=='archivo').length;
+$('chips').innerHTML='<button class="chip" data-c="">Todas</button>'+CATS.map(([c,n])=>'<button class="chip" data-c="'+c+'">'+n+'</button>').join('');
+$('chips').onclick=e=>{const b=e.target.closest('.chip');if(b){cat=b.dataset.c;pinta();scrollTo(0,0)}};
+$('q').oninput=pinta;$('x').onclick=()=>{$('q').value='';pinta();$('q').focus()};
+$('m').onclick=e=>{const b=e.target.closest('button[data-u]');if(!b)return;navigator.clipboard.writeText(b.dataset.u).then(()=>{b.textContent='✓ Copiada';setTimeout(()=>b.textContent='Copiar liga',1500)},()=>prompt('Copia la liga:',b.dataset.u))};
+pinta();
 </script>
 </body>
 </html>
